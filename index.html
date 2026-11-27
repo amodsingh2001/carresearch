@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Compare every popular new car in India: variants and prices, colours, 360° view, state-wise on-road price, features, safety, EMI and resale value.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6847'/%3E%3Cpath d='M5 21v-4l3-1 3-5h10l4 5 2 1v4z' fill='%23d99610'/%3E%3Ccircle cx='10' cy='22' r='3' fill='%23fff'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Car Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: highway-signboard header + sticky route nav; each tool is a "stop" on one road. Car pages: media stage + sticky section nav, then stacked panels. */
+:root{
+  --bg:#f3f6f3; --surface:#ffffff; --surface-2:#e9efea; --ink:#13211b; --muted:#5a6b62; --line:#d6e0da;
+  --sign:#0b6847; --sign-ink:#ffffff; --marigold:#d99610; --marigold-soft:#fbefd2;
+  --good:#16794b; --good-soft:#dff2e7; --bad:#b3261e; --bad-soft:#fbe4e2; --stage:#e4ebe6;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1411; --surface:#14201b; --surface-2:#1b2a23; --ink:#e6eee9; --muted:#93a69b; --line:#28382f;
+  --sign:#14805a; --sign-ink:#ffffff; --marigold:#f0b43a; --marigold-soft:#3a2e12;
+  --good:#4cc78a; --good-soft:#163527; --bad:#ff8a80; --bad-soft:#3a1a18; --stage:#1f2f28; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1411; --surface:#14201b; --surface-2:#1b2a23; --ink:#e6eee9; --muted:#93a69b; --line:#28382f;
+  --sign:#14805a; --sign-ink:#ffffff; --marigold:#f0b43a; --marigold-soft:#3a2e12;
+  --good:#4cc78a; --good-soft:#163527; --bad:#ff8a80; --bad-soft:#3a1a18; --stage:#1f2f28; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--good)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800}
+h2{font-size:1.9rem;font-weight:700}
+h3{font-size:1.25rem;font-weight:700}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+
+.hero{background:var(--sign);color:var(--sign-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.25rem);padding-bottom:1.5rem}
+.board{border:3px solid rgba(255,255,255,.9);border-radius:12px;padding:1.1rem 1.25rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center}
+.logo{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.logo span{color:var(--marigold)}
+.tag{font-size:1.05rem;opacity:.92;max-width:56ch;margin:.4rem 0 0}
+.dest{display:grid;gap:.35rem;font-family:var(--f-display);font-weight:600;font-size:1.05rem;letter-spacing:.03em;text-transform:uppercase;min-width:0}
+.dest div{display:flex;justify-content:space-between;gap:1.5rem;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:.2rem}
+.dest b{font-family:var(--f-mono);font-weight:600}
+.searchrow{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.searchrow input{flex:1 1 260px;min-width:0;padding:.8rem 1rem;border-radius:8px;border:0;background:#fff;color:#13211b;font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem 1rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--sign)}
+.btn.primary{background:var(--marigold);border-color:var(--marigold);color:#1d1503}
+.btn.sign{background:var(--sign);border-color:var(--sign);color:var(--sign-ink)}
+.btn.sm{padding:.35rem .65rem;font-size:.88rem}
+.btn.on{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.btn.danger{color:var(--bad)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+nav.route{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.route .wrap{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:thin}
+nav.route a{flex:0 0 auto;padding:.8rem .85rem;font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent}
+nav.route a[aria-current="page"]{color:var(--ink);border-color:var(--marigold)}
+.pill{display:inline-block;min-width:1.4em;padding:0 .35em;margin-left:.25rem;border-radius:99px;background:var(--marigold);color:#1d1503;font-family:var(--f-mono);font-size:.75rem;text-align:center}
+main{padding-block:1.5rem 3rem}
+section.view{display:grid;gap:1.25rem}
+.lead{color:var(--muted);max-width:68ch;margin:.35rem 0 0}
+
+.explore{display:grid;grid-template-columns:260px 1fr;gap:1.25rem;align-items:start}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1rem;display:grid;gap:1rem;position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px)}
+.filters h4,.label{margin:0 0 .4rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{padding:.3rem .6rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.88rem;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--sign);border-color:var(--sign);color:var(--sign-ink)}
+select,input[type=number],input[type=text],input[type=tel],textarea{width:100%;padding:.5rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+input[type=range]{width:100%;accent-color:var(--sign)}
+.rangeval{font-family:var(--f-mono);font-weight:600}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+.toolbar select{width:auto}
+.count{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
+.card .art{background:var(--surface-2);height:110px;display:grid;place-items:center;position:relative;cursor:pointer}
+.card .art svg{width:78%;max-width:100%;height:auto}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:.5rem;left:.5rem;padding:.15rem .45rem;border-radius:6px;font-size:.75rem;font-weight:700;background:var(--good-soft);color:var(--good)}
+.badge.fuel{left:auto;right:.5rem;background:var(--marigold-soft);color:var(--ink)}
+.card .body{padding:.85rem;display:grid;gap:.45rem;flex:1}
+.mk{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.card h3{font-size:1.4rem}
+.card h3 a{color:inherit;text-decoration:none}
+.price{font-family:var(--f-mono);font-weight:600;font-size:1rem}
+.price small{font-family:var(--f-body);color:var(--muted);font-weight:500}
+.specs{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.86rem;color:var(--muted)}
+.specs b{color:var(--ink);font-weight:600}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line);display:block}
+.card .acts{display:flex;gap:.4rem;padding:0 .85rem .85rem;flex-wrap:wrap}
+.card .acts .btn{flex:1}
+.empty{padding:2rem;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+
+.finder{background:var(--marigold-soft);border:1px solid var(--marigold);border-radius:var(--r);padding:1rem 1.1rem;display:grid;gap:.75rem}
+.finder .qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.form{display:grid;gap:.85rem}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.big{font-family:var(--f-mono);font-weight:600;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1}
+.break{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.break td{padding:.5rem 0;border-bottom:1px solid var(--line)}
+.break td:last-child{text-align:right;font-family:var(--f-mono)}
+.break tr.total td{border-bottom:0;font-weight:700;font-size:1.1rem;padding-top:.75rem}
+.note{font-size:.84rem;color:var(--muted)}
+.stack{height:14px;border-radius:99px;overflow:hidden;display:flex;background:var(--surface-2)}
+.stack i{display:block;height:100%}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:3px;margin-right:.35em;background:var(--c)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:.55rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t thead th{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+table.t td.r,table.t th.r{text-align:right}
+table.t td.m{font-family:var(--f-mono);white-space:nowrap}
+table.t tr.hi td{background:var(--good-soft)}
+table.t tr.lo td{background:var(--bad-soft)}
+table.t small{display:block;color:var(--muted);font-size:.82rem}
+table.cmp{min-width:640px}
+table.cmp th[scope=row]{width:180px;color:var(--muted);font-weight:600;font-size:.88rem;background:var(--surface-2)}
+table.cmp td.best{background:var(--good-soft);color:var(--good);font-weight:700}
+table.cmp thead svg{width:140px;max-width:100%;display:block}
+
+/* Car page */
+.crumbs{font-size:.9rem;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+.carhead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.stagebox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--stage);display:grid;place-items:center;touch-action:pan-y;user-select:none}
+.stage svg{width:88%;height:auto;max-height:100%}
+.stage img{width:100%;height:100%;object-fit:contain}
+.stage .cap{position:absolute;left:.6rem;bottom:.5rem;right:.6rem;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.stage.spin{cursor:grab}
+.stage.spin:active{cursor:grabbing}
+.modes{display:flex;gap:.35rem;padding:.6rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.thumbs{display:flex;gap:.4rem;padding:.6rem;overflow-x:auto}
+.thumbs button{flex:0 0 auto;width:84px;height:56px;border-radius:6px;border:2px solid transparent;padding:0;overflow:hidden;background:var(--surface-2);cursor:pointer;position:relative}
+.thumbs button[aria-pressed="true"]{border-color:var(--marigold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.swatches{display:flex;gap:.5rem;flex-wrap:wrap;padding:.75rem}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.sw[aria-pressed="true"]{outline:3px solid var(--marigold);outline-offset:2px}
+.sw span{position:absolute;inset:0 0 55% 0}
+.colourname{padding:0 .75rem .75rem;font-weight:600}
+.facts{display:grid;gap:.85rem}
+.facts .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem}
+.kv div{background:var(--surface-2);border-radius:8px;padding:.55rem .7rem;min-width:0}
+.kv span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.kv b{font-weight:600;overflow-wrap:anywhere}
+.kv b.num{font-family:var(--f-mono)}
+.subnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:8;background:var(--bg);display:flex;gap:.35rem;overflow-x:auto;padding-block:.5rem;border-bottom:1px solid var(--line)}
+.subnav button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:.3rem .75rem;cursor:pointer;font-weight:600;font-size:.88rem}
+.sect{display:grid;gap:.85rem;scroll-margin-top:120px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pc ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem}
+.pc .pro li::marker{content:"+  ";color:var(--good);font-weight:700}
+.pc .con li::marker{content:"–  ";color:var(--bad);font-weight:700}
+.stars{color:var(--marigold);letter-spacing:.1em;font-size:1.3rem}
+.dealer{display:grid;gap:.3rem}
+.dealer .ph{font-family:var(--f-mono);user-select:all}
+.official{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.upl{border:1px dashed var(--line);border-radius:8px;padding:.75rem;display:grid;gap:.6rem;margin:.6rem}
+.upl .row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.del{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:4px;font-size:.7rem;padding:0 .3rem;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;font-weight:600;z-index:20}
+footer{border-top:1px solid var(--line);padding-block:1.25rem;color:var(--muted);font-size:.85rem}
+
+@media (max-width:900px){
+  .explore,.carhead{grid-template-columns:1fr}
+  .filters{position:static}
+  .finder .qs{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .board{grid-template-columns:1fr}
+  .dest{display:none}
+  .finder .qs,.form .row,.pc,.upl .row{grid-template-columns:1fr}
+  .facts .row3{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="board">
+      <div>
+        <div class="logo">Car <span>Research</span></div>
+        <p class="tag">Every popular new car in India in one place. Variants, colours, 360° view, state-wise on-road price, dealers, EMI and resale value.</p>
+        <form class="searchrow" id="heroSearch">
+          <input id="q" type="text" placeholder="Search a car, e.g. Creta, Nexon EV, 7 seater" aria-label="Search cars" autocomplete="off">
+          <button class="btn primary" type="submit">Search cars</button>
+        </form>
+      </div>
+      <div class="dest" aria-hidden="true">
+        <div>New cars <b>→ 56</b></div>
+        <div>Variants <b>→ 880+</b></div>
+        <div>On-road price <b>→ 19 states</b></div>
+        <div>Dealers <b>→ by city</b></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap" id="nav">
+    <a href="#explore">New cars</a>
+    <a href="#compare">Compare<span class="pill" id="cmpCount">0</span></a>
+    <a href="#onroad">On-road price</a>
+    <a href="#emi">EMI</a>
+    <a href="#running">Running cost</a>
+    <a href="#used">Used car value</a>
+    <a href="#dealers">Dealers</a>
+    <a href="#shortlist">Shortlist<span class="pill" id="slCount">0</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="view" data-view="explore">
+  <div class="finder" aria-labelledby="fh">
+    <div class="toolbar"><h3 id="fh">Help me choose</h3><span class="note">Four answers, best matches first</span></div>
+    <div class="qs">
+      <label><div class="label">Budget</div><select id="fBudget">
+        <option value="0-6">Under ₹6 lakh</option><option value="6-10" selected>₹6–10 lakh</option><option value="10-15">₹10–15 lakh</option><option value="15-20">₹15–20 lakh</option><option value="20-30">₹20–30 lakh</option><option value="30-99">Above ₹30 lakh</option></select></label>
+      <label><div class="label">Family size</div><select id="fSeats"><option value="4">Up to 4</option><option value="5" selected>5 people</option><option value="7">6–7 people</option></select></label>
+      <label><div class="label">Fuel</div><select id="fFuel"><option value="any">Any</option><option value="P">Petrol</option><option value="D">Diesel</option><option value="CNG">CNG</option><option value="EV">Electric</option><option value="H">Strong hybrid</option></select></label>
+      <label><div class="label">What matters most</div><select id="fPri"><option value="safety">Safety rating</option><option value="mileage">Mileage</option><option value="power">Performance</option><option value="boot">Boot space</option><option value="price">Lowest price</option></select></label>
+    </div>
+    <div><button class="btn sign" id="fGo" type="button">Show my matches</button> <button class="btn" id="fClear" type="button" hidden>Back to all cars</button></div>
+  </div>
+  <div class="explore">
+    <aside class="filters" aria-label="Filters">
+      <div><h4>Max budget (ex-showroom)</h4><input type="range" id="budget" min="5" max="55" step="1" value="55"><div class="rangeval" id="budgetVal">Any price</div></div>
+      <div><h4>Body type</h4><div class="chips" id="bodyChips"></div></div>
+      <div><h4>Fuel</h4><div class="chips" id="fuelChips"></div></div>
+      <div><h4>Transmission</h4><div class="chips" id="transChips"></div></div>
+      <div><h4>Brand</h4><select id="brandSel"><option value="">All brands</option></select></div>
+      <div><h4>Must have</h4><div class="chips"><button class="chip" type="button" id="seven" aria-pressed="false">7 seats</button><button class="chip" type="button" id="fivestar" aria-pressed="false">5★ safety</button><button class="chip" type="button" id="sunroof" aria-pressed="false">Sunroof</button><button class="chip" type="button" id="adas" aria-pressed="false">ADAS</button><button class="chip" type="button" id="six" aria-pressed="false">6 airbags standard</button></div></div>
+      <button class="btn sm" id="reset" type="button">Clear filters</button>
+    </aside>
+    <div style="min-width:0;display:grid;gap:1rem">
+      <div class="toolbar">
+        <div><h2 id="listTitle">New cars in India</h2><div class="count" id="count"></div></div>
+        <label>Sort <select id="sort"><option value="pop">Popular</option><option value="plh">Price: low to high</option><option value="phl">Price: high to low</option><option value="mil">Mileage / range</option><option value="safe">Safety rating</option><option value="pow">Power</option></select></label>
+      </div>
+      <div class="grid" id="grid"><div class="empty">Loading cars…</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="car" hidden id="carPage"></section>
+
+<section class="view" data-view="compare" hidden>
+  <div><h2>Compare cars side by side</h2><p class="lead">Pick up to three cars. The best figure in each row is highlighted. On-road and EMI rows use the base variant in the state you choose.</p></div>
+  <div class="toolbar"><div class="chips" id="cmpPick"></div><label style="min-width:200px">State <select id="cmpState"></select></label></div>
+  <div class="tablewrap"><table class="t cmp" id="cmpTable"></table></div>
+</section>
+
+<section class="view" data-view="onroad" hidden>
+  <div><h2>On-road price calculator</h2><p class="lead">Ex-showroom price plus state road tax, registration, insurance, FASTag and TCS. Dealers may add handling or accessory charges on top.</p></div>
+  <div class="two">
+    <div class="panel form">
+      <label><div class="label">Car</div><select id="orCar"></select></label>
+      <label><div class="label">Variant</div><select id="orVar"></select></label>
+      <label><div class="label">State</div><select id="orState"></select></label>
+      <p class="note">Road-tax slabs are indicative and change with state notifications. Confirm with your RTO or dealer before paying.</p>
+    </div>
+    <div class="panel">
+      <div class="label">Estimated on-road price</div>
+      <div class="big" id="orTotal"></div>
+      <table class="break" id="orBreak"></table>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem"><a class="btn sign" href="#emi" id="orToEmi">Calculate EMI on this</a><a class="btn" id="orToCar" href="#explore">All states for this variant</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="emi" hidden>
+  <div><h2>Car loan EMI calculator</h2><p class="lead">Monthly instalment on a reducing-balance loan. Most banks lend up to 85–90% of on-road price.</p></div>
+  <div class="two">
+    <div class="panel form">
+      <label><div class="label">On-road price (₹)</div><input type="number" id="emiPrice" min="100000" step="10000"></label>
+      <label><div class="label">Down payment: <span class="rangeval" id="emiDownVal"></span></div><input type="range" id="emiDown" min="0" max="80" step="5" value="20"></label>
+      <label><div class="label">Interest rate: <span class="rangeval" id="emiRateVal"></span></div><input type="range" id="emiRate" min="7" max="16" step="0.05" value="9"></label>
+      <label><div class="label">Tenure: <span class="rangeval" id="emiTenVal"></span></div><input type="range" id="emiTen" min="1" max="7" step="1" value="5"></label>
+    </div>
+    <div class="panel" style="display:grid;gap:.75rem">
+      <div><div class="label">Monthly EMI</div><div class="big" id="emiOut"></div></div>
+      <div class="stack" id="emiStack"></div>
+      <div class="legend"><span style="--c:var(--sign)">Loan amount</span><span style="--c:var(--marigold)">Total interest</span></div>
+      <table class="break" id="emiBreak"></table>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="running" hidden>
+  <div><h2>Running cost: petrol vs diesel vs CNG vs EV</h2><p class="lead">Monthly fuel or charging bill based on claimed mileage scaled to real-world driving. Edit the fuel prices to match your city.</p></div>
+  <div class="two">
+    <div class="panel form">
+      <div class="row"><label><div class="label">Car A</div><select id="rcA"></select></label><label><div class="label">Fuel for A</div><select id="rcAF"></select></label></div>
+      <div class="row"><label><div class="label">Car B</div><select id="rcB"></select></label><label><div class="label">Fuel for B</div><select id="rcBF"></select></label></div>
+      <label><div class="label">Distance per month: <span class="rangeval" id="rcKmVal"></span></div><input type="range" id="rcKm" min="300" max="5000" step="100" value="1200"></label>
+      <div class="row"><label><div class="label">Petrol ₹/litre</div><input type="number" id="pP" value="94.77" step="0.01"></label><label><div class="label">Diesel ₹/litre</div><input type="number" id="pD" value="87.67" step="0.01"></label></div>
+      <div class="row"><label><div class="label">CNG ₹/kg</div><input type="number" id="pC" value="76.09" step="0.01"></label><label><div class="label">Electricity ₹/unit (home)</div><input type="number" id="pE" value="8" step="0.1"></label></div>
+      <p class="note">Defaults are approximate Delhi prices. Change them to today's price in your city.</p>
+    </div>
+    <div class="panel" id="rcOut"></div>
+  </div>
+</section>
+
+<section class="view" data-view="used" hidden>
+  <div><h2>Used car value estimator</h2><p class="lead">A quick ballpark resale value from age, kilometres, owners and condition, so you know a fair number before you sell or bargain.</p></div>
+  <div class="two">
+    <div class="panel form">
+      <label><div class="label">Car</div><select id="uCar"></select></label>
+      <div class="row"><label><div class="label">Year of purchase</div><select id="uYear"></select></label><label><div class="label">Kilometres driven</div><input type="number" id="uKm" value="35000" step="1000" min="0"></label></div>
+      <div class="row"><label><div class="label">Owner</div><select id="uOwn"><option value="1">1st owner</option><option value="2">2nd owner</option><option value="3">3rd owner or more</option></select></label>
+      <label><div class="label">Condition</div><select id="uCond"><option value="3">Excellent</option><option value="0" selected>Good</option><option value="-8">Fair</option><option value="-18">Needs work</option></select></label></div>
+      <label><div class="label">Variant when bought</div><select id="uVar"><option value="0">Base</option><option value="0.5" selected>Mid</option><option value="1">Top</option></select></label>
+    </div>
+    <div class="panel" style="display:grid;gap:.75rem">
+      <div><div class="label">Estimated resale value</div><div class="big" id="uOut"></div><div class="note" id="uNote"></div></div>
+      <p class="note">Model based on typical Indian depreciation (about 15% in year one, then 7–9% a year). Real offers vary with city, colour, service history and accident record.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="dealers" hidden>
+  <div><h2>Dealer directory</h2><p class="lead">Find showrooms and service centres through each carmaker's official dealer locator.</p></div>
+  <div class="panel" style="display:grid;gap:.75rem">
+    <div class="label">Official dealer locators</div>
+    <div class="official" id="officialAll"></div>
+  </div>
+  <div class="two">
+    <div style="display:grid;gap:1rem;min-width:0">
+      <div class="toolbar">
+        <div class="chips" style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
+          <select id="dBrand" aria-label="Brand"><option value="">All brands</option></select>
+          <select id="dState" aria-label="State"><option value="">All states</option></select>
+          <input type="text" id="dCity" placeholder="City" aria-label="City">
+        </div>
+      </div>
+      <div id="dList" style="display:grid;gap:.75rem"></div>
+    </div>
+    <form class="panel form" id="dForm" novalidate>
+      <h3>Add a dealer</h3>
+      <div class="row"><label><div class="label">Brand</div><select id="nfBrand" required></select></label><label><div class="label">Type</div><select id="nfType"><option>Showroom</option><option>Service centre</option><option>Showroom + service</option></select></label></div>
+      <label><div class="label">Dealer name</div><input type="text" id="nfName" required maxlength="120" placeholder="e.g. Sharma Motors"></label>
+      <label><div class="label">Address</div><input type="text" id="nfAddr" maxlength="240" placeholder="Street, area"></label>
+      <div class="row"><label><div class="label">City</div><input type="text" id="nfCity" required maxlength="60"></label><label><div class="label">State</div><select id="nfState"></select></label></div>
+      <div class="row"><label><div class="label">Phone</div><input type="tel" id="nfPhone" required maxlength="20" placeholder="10-digit or landline"></label><label><div class="label">PIN code</div><input type="text" id="nfPin" maxlength="6" inputmode="numeric"></label></div>
+      <label><div class="label">Timings</div><input type="text" id="nfTime" maxlength="80" placeholder="e.g. Mon–Sun 9:30 am – 7:30 pm"></label>
+      <div class="note" id="nfMsg"></div>
+      <button class="btn sign" type="submit" id="nfSubmit">Add dealer</button>
+    </form>
+  </div>
+</section>
+
+<section class="view" data-view="shortlist" hidden>
+  <div class="toolbar"><div><h2>Your shortlist</h2><p class="lead">Cars you saved. Saved on this browser only.</p></div><button class="btn" id="slCompare" type="button">Compare these</button></div>
+  <div class="grid" id="slGrid"></div>
+</section>
+</main>
+
+<footer><div class="wrap">Car Research is an independent comparison tool. Prices are indicative Delhi ex-showroom figures checked in November 2026, and specs are manufacturer-claimed; confirm the final price and specifications with an authorised dealer. Car pictures are illustrations unless a photo has been added. Brand and model names belong to their respective manufacturers and are used only to identify the cars.</div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const safeUrl=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:"";
+
+const BR={
+ "Maruti":{n:"Maruti Suzuki",c:"#2a5aa8",rv:5},"Tata":{n:"Tata Motors",c:"#1f6f8b",rv:0},"Hyundai":{n:"Hyundai",c:"#6b7c8f",rv:2},
+ "Mahindra":{n:"Mahindra",c:"#a12c2c",rv:2},"Kia":{n:"Kia",c:"#3c3f45",rv:0},"Toyota":{n:"Toyota",c:"#b8b8b8",rv:6},"Honda":{n:"Honda",c:"#7a1f2b",rv:2},
+ "MG":{n:"MG Motor",c:"#8a5a2b",rv:-3},"Skoda":{n:"Skoda",c:"#2f7d4f",rv:-2},"Volkswagen":{n:"Volkswagen",c:"#2b4a7a",rv:-2},
+ "Renault":{n:"Renault",c:"#c79a1a",rv:-4},"Nissan":{n:"Nissan",c:"#9a9a9a",rv:-4},"BYD":{n:"BYD",c:"#4a6f8a",rv:-5}
+};
+const OFFICIAL=[{"brand":"Maruti Suzuki","official_site":"https://www.marutisuzuki.com","dealer_locator":"https://www.marutisuzuki.com/arena/connect-to-dealer","roadside":"1800-102-1800 / 1800-1800-180"},{"brand":"Honda","official_site":"https://www.hondacarindia.com","dealer_locator":"https://www.hondacarindia.com/honda-dealership","roadside":"1800 103 3121 / 1800 266 0130"},{"brand":"Renault","official_site":"https://www.renault.co.in","dealer_locator":"https://www.renault.co.in/find-a-dealer.html","roadside":"1800 315 4444"},{"brand":"Tata Motors","official_site":"https://tata.cars","dealer_locator":"https://tata.cars/dealer-locator.html","roadside":"1800-209-8282"},{"brand":"Nissan","official_site":"https://www.nissan.in","dealer_locator":"https://www.nissan.in/find-a-dealer.html","roadside":"1800-209-3456"},{"brand":"BYD","official_site":"https://bydautoindia.com","dealer_locator":"https://bydautoindia.com/dealer-locator","roadside":null},{"brand":"Hyundai","official_site":"https://www.hyundai.com/in/en","dealer_locator":"https://www.hyundai.com/in/en/click-to-buy/find-a-dealer-and-website","roadside":"1800 102 4645"},{"brand":"Kia","official_site":"https://www.kia.com/in/","dealer_locator":"https://www.kia.com/in/buy/find-a-dealer.html","roadside":"1800 108 5000"},{"brand":"MG Motor","official_site":"https://www.mgmotor.co.in/","dealer_locator":"https://www.mgmotor.co.in/tools/car-dealers","roadside":"1800 100 6464"},{"brand":"Mahindra","official_site":"https://auto.mahindra.com","dealer_locator":"https://auto.mahindra.com/dealer-locator","roadside":"1800 209 6006"},{"brand":"Toyota","official_site":"https://www.toyotabharat.com","dealer_locator":"https://www.toyotabharat.com/find-a-dealer/","roadside":"1800 102 5001"},{"brand":"Skoda","official_site":"https://www.skoda-auto.co.in/","dealer_locator":"https://www.skoda-auto.co.in/aid/skoda-dealer-locator","roadside":"1800 209 4646 / 1800 102 6464"},{"brand":"Volkswagen","official_site":"https://www.volkswagen.co.in/en.html","dealer_locator":"https://www.volkswagen.co.in/app/site/find-a-dealer/","roadside":"1800 102 1155 / 1800 419 1155"}];
+const off=k=>OFFICIAL.find(o=>o.brand===BR[k].n)||{};
+
+// brand, model, slug, body, minL, maxL, fuels, trans, mileage(kmpl | EV range km), cc, bhp, seats, ncap, boot L, battery kWh
+const RAW=[
+["Maruti","Swift","swift","Hatchback",5.79,8.80,"P,CNG","MT,AMT",24.8,1197,81,5,4,265],
+["Maruti","Baleno","baleno","Hatchback",5.99,9.10,"P,CNG","MT,AMT",22.35,1197,89,5,0,318],
+["Maruti","Wagon R","wagon-r","Hatchback",4.99,6.95,"P,CNG","MT,AMT",24.35,998,66,5,0,341],
+["Maruti","Dzire","dzire","Sedan",6.26,9.31,"P,CNG","MT,AMT",24.79,1197,81,5,5,382],
+["Maruti","Fronx","fronx","Compact SUV",6.85,11.98,"P,CNG","MT,AMT,AT",21.79,1197,99,5,0,308],
+["Maruti","Brezza","brezza","Compact SUV",8.26,13.01,"P,CNG","MT,AT",19.8,1462,102,5,0,328],
+["Maruti","Ertiga","ertiga","MPV",8.80,12.94,"P,CNG","MT,AT",20.51,1462,102,7,0,209],
+["Maruti","Grand Vitara","grand-vitara","SUV",10.77,19.72,"P,H,CNG","MT,AT,e-CVT",27.97,1490,115,5,0,373],
+["Maruti","Victoris","victoris","SUV",10.50,19.99,"P,H,CNG","MT,AT,e-CVT",28.65,1490,115,5,5,0],
+["Tata","Tiago","tiago","Hatchback",4.57,8.15,"P,CNG","MT,AMT",20.09,1199,85,5,4,242],
+["Tata","Altroz","altroz","Hatchback",6.30,10.50,"P,D,CNG","MT,AMT,DCT",23.64,1199,87,5,5,345],
+["Tata","Punch","punch","Micro SUV",5.50,9.30,"P,CNG","MT,AMT",20.09,1199,87,5,5,366],
+["Tata","Nexon","nexon","Compact SUV",7.32,14.05,"P,D,CNG","MT,AMT,DCT",24.08,1199,118,5,5,382],
+["Tata","Curvv","curvv","SUV",9.66,18.85,"P,D","MT,DCT",15.0,1199,118,5,5,500],
+["Tata","Sierra","sierra","SUV",11.49,21.29,"P,D","MT,AT,DCT",18.0,1498,158,5,0,622],
+["Tata","Harrier","harrier","SUV",14.00,25.25,"D","MT,AT",16.8,1956,168,5,5,445],
+["Tata","Safari","safari","SUV",14.66,25.96,"D","MT,AT",16.3,1956,168,7,5,420],
+["Tata","Punch EV","punch-ev","Micro SUV",9.99,14.29,"EV","AT",421,0,120,5,5,366,35],
+["Tata","Nexon EV","nexon-ev","Compact SUV",12.49,17.49,"EV","AT",489,0,143,5,5,350,45],
+["Tata","Harrier EV","harrier-ev","SUV",21.49,30.23,"EV","AT",627,0,235,5,5,502,75],
+["Hyundai","Exter","exter","Micro SUV",5.68,9.60,"P,CNG","MT,AMT",19.4,1197,82,5,0,391],
+["Hyundai","i20","i20","Hatchback",6.87,11.20,"P","MT,CVT",20.0,1197,82,5,0,311],
+["Hyundai","Venue","venue","Compact SUV",7.90,15.69,"P,D","MT,AT,DCT",18.0,1197,118,5,0,350],
+["Hyundai","Verna","verna","Sedan",10.69,16.98,"P","MT,CVT,DCT",20.6,1497,158,5,5,528],
+["Hyundai","Creta","creta","SUV",10.73,20.20,"P,D","MT,CVT,AT,DCT",21.8,1497,158,5,5,433],
+["Hyundai","Alcazar","alcazar","SUV",14.47,21.70,"P,D","MT,AT,DCT",20.4,1493,158,7,0,180],
+["Hyundai","Creta Electric","creta-electric","SUV",17.99,24.38,"EV","AT",473,0,169,5,5,433,51.4],
+["Kia","Sonet","sonet","Compact SUV",7.30,14.10,"P,D","MT,AT,DCT",24.1,1197,118,5,0,385],
+["Kia","Syros","syros","Compact SUV",8.67,15.94,"P,D","MT,AT,DCT",20.75,998,118,5,5,465],
+["Kia","Seltos","seltos","SUV",11.00,20.51,"P,D","MT,CVT,AT,DCT",20.7,1497,158,5,0,433],
+["Kia","Carens Clavis","carens-clavis","MPV",10.50,19.27,"P,D","MT,AT,DCT",21.3,1497,158,7,0,216],
+["Mahindra","XUV 3XO","xuv-3xo","Compact SUV",7.28,14.40,"P,D","MT,AT",20.6,1197,129,5,5,364],
+["Mahindra","Thar","thar","SUV",10.32,17.20,"P,D","MT,AT",15.2,1997,150,4,4,0],
+["Mahindra","Thar Roxx","thar-roxx","SUV",12.25,22.06,"P,D","MT,AT",15.2,2184,172,5,5,0],
+["Mahindra","Scorpio N","scorpio-n","SUV",13.20,24.89,"P,D","MT,AT",16.0,2198,172,7,5,0],
+["Mahindra","XUV700","xuv700","SUV",13.66,23.71,"P,D","MT,AT",17.0,2184,182,7,5,240],
+["Mahindra","BE 6","be-6","SUV",18.90,26.90,"EV","AT",682,0,282,5,5,455,79],
+["Mahindra","XEV 9e","xev-9e","SUV",21.90,30.50,"EV","AT",656,0,282,5,5,663,79],
+["Toyota","Urban Cruiser Hyryder","urban-cruiser-hyryder","SUV",10.95,19.76,"P,H,CNG","MT,AT,e-CVT",27.97,1490,115,5,0,373],
+["Toyota","Innova Hycross","innova-hycross","MPV",19.14,30.83,"P,H","CVT,e-CVT",23.24,1987,184,7,0,300],
+["Toyota","Fortuner","fortuner","SUV",33.65,51.94,"P,D","MT,AT",14.0,2755,201,7,0,296],
+["Honda","Amaze","amaze","Sedan",7.20,10.00,"P","MT,CVT",19.46,1199,89,5,0,416],
+["Honda","City","city","Sedan",11.82,16.55,"P,H","MT,CVT,e-CVT",18.4,1498,119,5,0,506],
+["Honda","Elevate","elevate","SUV",11.00,16.47,"P","MT,CVT",16.92,1498,119,5,5,458],
+["MG","Comet EV","comet-ev","Hatchback",7.00,9.80,"EV","AT",230,0,41,4,0,0,17.3],
+["MG","Windsor EV","windsor-ev","Crossover",13.99,18.39,"EV","AT",449,0,134,5,5,604,52.9],
+["MG","Hector","hector","SUV",13.99,22.89,"P,D","MT,CVT",15.6,1451,141,5,0,587],
+["Skoda","Kylaq","kylaq","Compact SUV",7.55,12.80,"P","MT,AT",19.68,999,114,5,5,446],
+["Skoda","Slavia","slavia","Sedan",10.00,17.70,"P","MT,AT,DCT",20.32,999,114,5,5,521],
+["Skoda","Kushaq","kushaq","SUV",10.61,18.43,"P","MT,AT,DCT",19.76,999,114,5,5,385],
+["Volkswagen","Virtus","virtus","Sedan",10.54,19.06,"P","MT,AT,DCT",20.8,999,114,5,5,521],
+["Volkswagen","Taigun","taigun","SUV",10.80,19.19,"P","MT,AT,DCT",19.87,999,114,5,5,385],
+["Renault","Kiger","kiger","Compact SUV",6.29,11.29,"P","MT,AMT,CVT",20.5,999,99,5,4,405],
+["Renault","Triber","triber","MPV",5.76,8.60,"P","MT,AMT",20.0,999,71,7,4,84],
+["Nissan","Magnite","magnite","Compact SUV",5.62,10.76,"P","MT,AMT,CVT",19.9,999,99,5,5,336],
+["BYD","Atto 3","atto-3","SUV",24.99,33.99,"EV","AT",521,0,201,5,0,440,60.48]
+];
+const POP=["swift","nexon","creta","punch","dzire","brezza","fronx","scorpio-n","ertiga","baleno","xuv700","thar-roxx","venue","sonet","wagon-r","innova-hycross","xuv-3xo","nexon-ev","seltos","kylaq"];
+const CARS=RAW.map((r,i)=>({id:r[2],brand:r[0],model:r[1],body:r[3],min:r[4],max:r[5],fuels:r[6].split(","),trans:r[7].split(","),mil:r[8],cc:r[9],bhp:r[10],seats:r[11],ncap:r[12],boot:r[13],bat:r[14]||0,ev:r[6]==="EV",pop:POP.indexOf(r[2])<0?100+i:POP.indexOf(r[2])}));
+const byId=id=>CARS.find(c=>c.id===id);
+let DET={};
+const det=id=>DET[id]||null;
+const FUEL={P:"Petrol",D:"Diesel",CNG:"CNG",H:"Strong hybrid",EV:"Electric"};
+const BODIES=["Hatchback","Sedan","Micro SUV","Compact SUV","SUV","MPV","Crossover"];
+const TRANS=["MT","AMT","AT","CVT","DCT","e-CVT"];
+const FEAT=[["airbags","Airbags"],["esc","Stability control (ESC)"],["isofix","ISOFIX child-seat mounts"],["adas","ADAS"],["camera","Parking camera"],["sunroof","Sunroof"],["touchscreen","Touchscreen"],["instrument","Instrument cluster"],["android_apple","Android Auto / Apple CarPlay"],["connected","Connected-car tech"],["climate","Climate control"],["seats","Seats"],["audio","Sound system"],["cruise","Cruise control"],["wireless_charger","Wireless charger"]];
+
+const STATES={
+ "Delhi":{s:[[6e5,4],[1e6,7],[1/0,10]],dm:1.25,ev:0},
+ "Maharashtra":{s:[[1e6,11],[2e6,12],[1/0,13]],da:2,ev:0},
+ "Karnataka":{s:[[5e5,13],[1e6,14],[2e6,17],[1/0,18]],ev:0},
+ "Tamil Nadu":{s:[[1e6,12],[1/0,15]],ev:0},
+ "Telangana":{s:[[5e5,13],[1e6,14],[2e6,17],[1/0,18]],ev:0},
+ "Andhra Pradesh":{s:[[1e6,12],[1/0,14]],ev:0},
+ "Uttar Pradesh":{s:[[1e6,8],[1/0,10]],ev:0},
+ "Haryana":{s:[[6e5,5],[2e6,8],[1/0,10]],ev:0},
+ "Gujarat":{s:[[1/0,6]],ev:1},
+ "Rajasthan":{s:[[1/0,10]],ev:0},
+ "Punjab":{s:[[1.5e6,9],[1/0,11]],ev:0},
+ "Chandigarh":{s:[[2e6,6],[1/0,8]],ev:0},
+ "Madhya Pradesh":{s:[[1e6,8],[1/0,12]],ev:0},
+ "Bihar":{s:[[8e5,8],[1.5e6,10],[1/0,12]],ev:0},
+ "West Bengal":{s:[[5e5,7],[1e6,8],[1.5e6,10],[1/0,12]],ev:0},
+ "Odisha":{s:[[5e5,6],[1e6,7],[2e6,9],[1/0,11]],ev:0},
+ "Kerala":{s:[[5e5,9],[1e6,11],[1.5e6,13],[2e6,16],[1/0,21]],ev:5},
+ "Goa":{s:[[1e6,9],[1/0,11]],ev:0},
+ "Uttarakhand":{s:[[1e6,8],[1/0,10]],ev:0}
+};
+const ALL_STATES=Object.keys(STATES).concat(["Assam","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Chhattisgarh","Puducherry","Other"]);
+
+// ---------- formatting ----------
+const L=v=>v>=100?(v/100).toFixed(2)+" Cr":v.toFixed(2)+" L";
+const priceRange=c=>"₹"+(c.min>=100?L(c.min):c.min.toFixed(2))+" – "+L(c.max);
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const inrShort=n=>n>=1e7?"₹"+(n/1e7).toFixed(2)+" Cr":n>=1e5?"₹"+(n/1e5).toFixed(2)+" L":inr(n);
+const milTxt=c=>c.ev?c.mil+" km range":c.mil+" kmpl";
+const stars=n=>n?"★".repeat(n)+"☆".repeat(5-n):"Not rated";
+const name=c=>BR[c.brand].n+" "+c.model;
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2000)}
+let userState=store.get("cd_state","Delhi");if(!STATES[userState])userState="Delhi";
+
+// ---------- illustrations ----------
+let uid=0;
+const SH={
+ hatch:{b:"M16 60 L18 46 Q22 40 40 38 L62 24 Q70 20 90 20 L132 20 Q142 20 150 30 L160 42 Q182 43 184 52 L184 60 Z",w:"M68 26 L92 24 L130 24 Q138 24 144 32 L150 40 L58 40 Z",f:52,r:150,ry:25,t:30},
+ sedan:{b:"M8 60 L10 48 Q14 42 40 40 L68 26 Q76 22 96 22 L124 22 Q136 22 146 32 L156 40 Q188 41 192 50 L192 60 Z",w:"M74 28 L96 25 L122 25 Q132 25 140 33 L146 40 L62 40 Z",f:50,r:158,ry:26,t:34},
+ suv:{b:"M12 60 L12 40 Q14 34 34 33 L50 18 Q54 14 70 14 L152 14 Q162 14 166 22 L174 33 Q188 35 190 44 L190 60 Z",w:"M56 19 L72 17 L150 17 Q158 17 162 24 L168 34 L46 34 Z",f:50,r:158,ry:18,t:18},
+ micro:{b:"M18 60 L18 42 Q20 36 36 35 L52 20 Q56 16 72 16 L144 16 Q154 16 158 24 L166 35 Q180 37 182 46 L182 60 Z",w:"M58 21 L74 19 L142 19 Q150 19 154 26 L160 35 L48 35 Z",f:54,r:150,ry:20,t:22},
+ mpv:{b:"M8 60 L8 42 Q10 36 28 34 L48 18 Q52 15 66 15 L178 15 Q188 15 190 24 L192 42 L192 60 Z",w:"M54 20 L68 18 L176 18 Q184 18 186 26 L186 35 L42 35 Z",f:46,r:162,ry:19,t:18}
+};
+const shapeOf=c=>c.body==="Sedan"?"sedan":c.body==="MPV"?"mpv":c.body==="Micro SUV"?"micro":(c.body==="Hatchback"||c.body==="Crossover")?"hatch":"suv";
+const defCol=c=>{const d=det(c.id);return d&&d.colours&&d.colours[0]?d.colours[0]:{hex:BR[c.brand].c}};
+const hexOk=h=>/^#[0-9a-fA-F]{3,8}$/.test(h||"")?h:"#888888";
+function sideInner(c,col){
+ const s=SH[shapeOf(c)],id="cp"+(++uid),hex=hexOk(col.hex);
+ const wheel=x=>`<circle cx="${x}" cy="60" r="12" fill="#1b1f1d"/><circle cx="${x}" cy="60" r="5" fill="#c9cfcb"/>`;
+ const roof=col.roof?`<clipPath id="${id}"><path d="${s.b}"/></clipPath><rect x="0" y="0" width="200" height="${s.ry}" fill="${hexOk(col.roof)}" clip-path="url(#${id})"/>`:"";
+ return `<ellipse cx="100" cy="72" rx="88" ry="3.5" fill="#000" opacity=".14"/><path d="${s.b}" fill="${hex}" stroke="#000" stroke-opacity=".18"/>${roof}<path d="${s.w}" fill="#cfe3ec" opacity=".92"/><path d="M${s.f+20} 44 H${s.r-18}" stroke="#000" stroke-opacity=".18"/><rect x="${s.r+16}" y="44" width="8" height="4" rx="2" fill="#ffd36b"/><rect x="${s.f-34>10?s.f-34:12}" y="44" width="6" height="4" rx="1" fill="#d23b2f"/>${wheel(s.f)}${wheel(s.r)}${c.ev?'<path d="M98 44 l-6 9 h5 l-3 8 l9 -11 h-5 l3 -6z" fill="#ffd36b"/>':""}`;
+}
+function faceInner(c,col,rear){
+ const t=SH[shapeOf(c)].t,id="cf"+(++uid),hex=hexOk(col.hex);
+ const body=`M28 98 L28 66 Q30 58 46 56 L60 ${t+8} Q64 ${t} 80 ${t} L120 ${t} Q136 ${t} 140 ${t+8} L154 56 Q170 58 172 66 L172 98 Z`;
+ const roof=col.roof?`<clipPath id="${id}"><path d="${body}"/></clipPath><rect x="0" y="0" width="200" height="${t+5}" fill="${hexOk(col.roof)}" clip-path="url(#${id})"/>`:"";
+ const glass=rear?`M70 ${t+6} L130 ${t+6} L140 52 L60 52 Z`:`M66 ${t+6} L134 ${t+6} L146 54 L54 54 Z`;
+ const lamps=rear?`<rect x="32" y="60" width="28" height="8" rx="2" fill="#d23b2f"/><rect x="140" y="60" width="28" height="8" rx="2" fill="#d23b2f"/><rect x="84" y="74" width="32" height="10" rx="1" fill="#f5f5f5" stroke="#333" stroke-width=".6"/>`
+  :`<rect x="36" y="62" width="24" height="7" rx="3" fill="#f4f1d0"/><rect x="140" y="62" width="24" height="7" rx="3" fill="#f4f1d0"/><rect x="70" y="68" width="60" height="12" rx="3" fill="#1b1f1d" opacity=".85"/><rect x="86" y="84" width="28" height="8" rx="1" fill="#f5f5f5" stroke="#333" stroke-width=".6"/>`;
+ return `<ellipse cx="100" cy="110" rx="80" ry="4" fill="#000" opacity=".14"/><rect x="34" y="90" width="20" height="18" rx="3" fill="#1b1f1d"/><rect x="146" y="90" width="20" height="18" rx="3" fill="#1b1f1d"/><path d="${body}" fill="${hex}" stroke="#000" stroke-opacity=".18"/>${roof}<path d="${glass}" fill="#cfe3ec" opacity=".92"/>${lamps}<rect x="28" y="88" width="144" height="5" fill="#000" opacity=".2"/>`;
+}
+function carSVG(c,col){col=col||defCol(c);return `<svg viewBox="0 0 200 76" role="img" aria-label="${esc(c.model)} illustration">${sideInner(c,col)}</svg>`}
+// 8 illustrated frames for the 360 view
+function frameSVG(c,col,i){
+ const side=(x,w,flip)=>`<g transform="${flip?`translate(${2*x+w},0) scale(-1,1)`:""}"><svg x="${x}" y="34" width="${w}" height="80" viewBox="0 0 200 76" preserveAspectRatio="none">${sideInner(c,col)}</svg></g>`;
+ const face=(x,w,rear)=>`<svg x="${x}" y="0" width="${w}" height="120" viewBox="0 0 200 120" preserveAspectRatio="none">${faceInner(c,col,rear)}</svg>`;
+ let g;
+ switch(i){
+  case 0:g=face(80,140,false);break;
+  case 1:g=side(10,200,false)+face(170,110,false);break;
+  case 2:g=side(30,240,false);break;
+  case 3:g=face(20,110,true)+side(90,200,false);break;
+  case 4:g=face(80,140,true);break;
+  case 5:g=side(10,200,true)+face(170,110,true);break;
+  case 6:g=side(30,240,true);break;
+  case 7:g=face(20,110,false)+side(90,200,true);break;
+ }
+ return `<svg viewBox="0 0 300 120" role="img" aria-label="${esc(c.model)} illustration, view ${i+1} of 8">${g}</svg>`;
+}
+const FRAME_NAMES=["Front","Front three-quarter","Side","Rear three-quarter","Rear","Rear three-quarter (other side)","Side (other side)","Front three-quarter (other side)"];
+
+// ---------- calculators ----------
+function roadTax(ex,state,fuel){
+ const st=STATES[state]||STATES.Delhi;if(fuel==="EV")return ex*st.ev/100;
+ let pct=st.s.find(([u])=>ex<=u)[1];
+ if(fuel==="D"){if(st.dm)pct*=st.dm;if(st.da)pct+=st.da}
+ return ex*pct/100;
+}
+function onRoad(ex,state,fuel){
+ const tax=roadTax(ex,state,fuel),ins=Math.max(ex*(fuel==="EV"?0.034:0.031),17000),reg=fuel==="EV"?1200:2600,fast=500,tcs=ex>1e6?ex*0.01:0;
+ return {ex,tax,ins,reg,fast,tcs,total:ex+tax+ins+reg+fast+tcs};
+}
+const taxFuel=f=>f==="H"||f==="CNG"?"P":f;
+function emi(P,annual,years){const r=annual/1200,n=years*12;if(r===0)return P/n;return P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)}
+function perKm(c,fuel,pr){
+ if(c.ev||fuel==="EV"){return c.bat/(c.mil*0.75)*pr.E}
+ const real=c.mil*0.8;
+ if(fuel==="CNG")return pr.C/(real*1.25);
+ if(fuel==="D")return pr.D/(real*1.05);
+ if(fuel==="H")return pr.P/(c.mil*0.78);
+ return pr.P/(c.fuels.includes("H")?real*0.72:real);
+}
+const PR0={P:94.77,D:87.67,C:76.09,E:8};
+function variantsOf(c){
+ const d=det(c.id);
+ if(d&&d.variants&&d.variants.length){
+  const eng=Object.fromEntries((d.engines||[]).map(e=>[e.name,e]));
+  return d.variants.filter(v=>typeof v.price==="number").map(v=>({name:v.name,engine:v.engine,trans:v.trans,price:v.price,hl:v.highlights||"",fuel:(eng[v.engine]||{}).fuel||c.fuels[0]})).sort((a,b)=>a.price-b.price);
+ }
+ return [{name:"Base",engine:"",trans:c.trans[0],price:c.min,hl:"",fuel:c.fuels[0]},{name:"Top",engine:"",trans:c.trans[c.trans.length-1],price:c.max,hl:"",fuel:c.fuels[0]}];
+}
+function resaleFactor(c,age,km,own,cond){
+ let dep=age<=1?15*age:15+(age-1)*(age<=5?9:7);dep=Math.min(dep,85);
+ let f=1-dep/100;const extra=(km-age*12000)/10000;f*=1-Math.max(-0.06,Math.min(0.25,extra*0.02));
+ f*=1-(own-1)*0.05;f*=1+cond/100;f*=1+(BR[c.brand].rv+(c.ev?-6:0)+(c.fuels.includes("D")&&!c.fuels.includes("P")?-2:0))/100;
+ return Math.max(f,0.08);
+}
+
+// ---------- shared data: photos + dealers (db / assets) ----------
+const S={db:null,assets:null,user:null,canWrite:null,canEdit:false,photos:[],dealers:[],dealersReady:false,dealersErr:"",photosReady:false};
+function docsOf(snap){
+ const arr=Array.isArray(snap)?snap:(snap&&(snap.docs||snap.items||snap.documents))||[];
+ return arr.map(d=>{const data=typeof d.data==="function"?d.data():(d.data!==undefined?d.data:d);const id=d.id||(d.path?String(d.path).split("/").pop():"")||(data&&data.id);return Object.assign({},data,{_id:id})});
+}
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const blobUrl=p=>p&&p.assetId&&/^[A-Za-z0-9_-]+$/.test(p.assetId)?"/_blob/"+p.assetId:(safeUrl(p&&p.url)||"");
+async function connectShared(){
+ const cl=window.claude;if(!cl||!cl.use){S.dealersErr="offline";renderDealersAll();const a=document.querySelector('[data-act="addDealerFor"]');return}
+ try{S.user=await cl.use("user")}catch(e){}
+ try{S.db=await cl.use("db")}catch(e){S.db=null}
+ if(!S.db){S.dealersErr="signin";renderDealersAll();return}
+ try{S.canEdit=S.user?!!(await S.user.canEdit()):false}catch(e){}
+ try{S.canWrite=S.user?await S.user.can("data.write"):null}catch(e){}
+ const timer=setTimeout(()=>{if(!S.dealersReady){S.dealersErr="timeout";renderDealersAll()}},10000);
+ try{
+  S.db.collection("dealers").onSnapshot(snap=>{clearTimeout(timer);S.dealers=docsOf(snap);S.dealersReady=true;S.dealersErr="";renderDealersAll()},err=>{clearTimeout(timer);S.dealersErr="error";renderDealersAll()});
+  S.db.collection("photos").onSnapshot(snap=>{S.photos=docsOf(snap);S.photosReady=true;renderGrid();renderShortlist();if(curCar)renderMedia()},()=>{});
+ }catch(e){clearTimeout(timer);S.dealersErr="error";renderDealersAll()}
+ try{S.assets=await cl.use("assets")}catch(e){S.assets=null}
+ if(curCar)renderMedia();
+ renderDealersAll();
+}
+const photosFor=(id,kind)=>S.photos.filter(p=>p.car===id&&(p.kind||"gallery")===kind).sort((a,b)=>(a.order||0)-(b.order||0));
+async function uploadPhotos(c,files,kind,colour){
+ if(!S.assets||!S.db){toast("Uploading needs editor access");return}
+ const list=[...files].filter(f=>/^image\//.test(f.type)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+ if(!list.length){toast("Choose image files (JPG, PNG or WebP)");return}
+ const base=photosFor(c.id,kind).length;let ok=0;
+ const msg=$("#uplMsg");
+ for(let i=0;i<list.length;i++){
+  if(msg)msg.textContent=`Uploading ${i+1} of ${list.length}…`;
+  try{const a=await S.assets.upload(list[i]);await S.db.doc("photos/"+rid()).set({car:c.id,kind,colour:colour||"",order:base+i,assetId:a.id,url:a.url||"",addedAt:Date.now()});ok++}
+  catch(e){if(msg)msg.textContent="Upload stopped: "+(e&&e.message?e.message:"the file was refused")+". Try a smaller image.";return}
+ }
+ if(msg)msg.textContent=`Added ${ok} photo${ok===1?"":"s"}.`;
+ toast("Photos added");
+}
+async function deletePhoto(id){
+ const p=S.photos.find(x=>x._id===id);if(!p)return;
+ try{await S.db.doc("photos/"+id).delete();if(S.assets&&p.assetId)S.assets.delete(p.assetId).catch(()=>{});toast("Photo removed")}catch(e){toast("Could not remove the photo")}
+}
+
+// ---------- state ----------
+let cmp=store.get("cd_cmp",["creta","nexon","seltos"]).filter(byId).slice(0,3);
+let sl=store.get("cd_sl",[]).filter(byId);
+const F={q:"",budget:55,body:new Set(),fuel:new Set(),trans:new Set(),brand:"",seven:false,five:false,sunroof:false,adas:false,six:false,sort:"pop",finder:null};
+function syncCounts(){$("#cmpCount").textContent=cmp.length;$("#slCount").textContent=sl.length}
+function toggleCmp(id){
+ const i=cmp.indexOf(id);
+ if(i>=0){cmp.splice(i,1);toast("Removed from compare")}
+ else{if(cmp.length>=3){toast("Compare holds 3 cars. Remove one first.");return}cmp.push(id);toast("Added to compare ("+cmp.length+"/3)")}
+ store.set("cd_cmp",cmp);syncCounts();refresh();
+}
+function toggleSl(id){
+ const i=sl.indexOf(id);
+ if(i>=0){sl.splice(i,1);toast("Removed from shortlist")}else{sl.push(id);toast("Saved to shortlist")}
+ store.set("cd_sl",sl);syncCounts();refresh();
+}
+
+// ---------- cards ----------
+function cardArt(c){
+ const ph=photosFor(c.id,"gallery")[0];
+ return ph&&blobUrl(ph)?`<img src="${esc(blobUrl(ph))}" alt="${esc(c.model)}" loading="lazy">`:carSVG(c);
+}
+function cardHTML(c){
+ const inC=cmp.includes(c.id),inS=sl.includes(c.id),d=det(c.id);
+ const fuelTag=c.ev?"EV":c.fuels.includes("H")?"Hybrid":c.fuels.includes("CNG")?"CNG option":"";
+ const dots=d&&d.colours?`<div class="dots" title="${d.colours.length} colours">${d.colours.slice(0,10).map(x=>`<i style="background:${hexOk(x.hex)}"></i>`).join("")}</div>`:"";
+ return `<article class="card">
+  <a class="art" href="#car-${c.id}" aria-label="Open ${esc(c.model)}">${cardArt(c)}${c.ncap?`<span class="badge">${c.ncap}★ safety</span>`:""}${fuelTag?`<span class="badge fuel">${fuelTag}</span>`:""}</a>
+  <div class="body">
+   <div class="mk">${esc(BR[c.brand].n)} · ${esc(c.body)}</div>
+   <h3><a href="#car-${c.id}">${esc(c.model)}</a></h3>
+   <div class="price">${priceRange(c)} <small>ex-showroom</small></div>
+   <div class="specs"><span><b>${milTxt(c)}</b></span><span><b>${c.bhp}</b> bhp</span><span><b>${c.seats}</b> seats</span><span>${d?variantsOf(c).length+" variants":c.fuels.map(f=>FUEL[f]).join(" / ")}</span></div>
+   ${dots}
+  </div>
+  <div class="acts">
+   <a class="btn sm sign" href="#car-${c.id}">Full details</a>
+   <button class="btn sm ${inC?"on":""}" data-act="cmp" data-id="${c.id}" type="button" aria-pressed="${inC}">${inC?"✓ Comparing":"+ Compare"}</button>
+   <button class="btn sm ${inS?"on":""}" data-act="sl" data-id="${c.id}" type="button" aria-pressed="${inS}" aria-label="Save to shortlist">${inS?"♥ Saved":"♡ Save"}</button>
+  </div></article>`;
+}
+const featHas=(c,k,re)=>{const d=det(c.id);const v=d&&d.features&&d.features[k];return !!v&&!/^not offered/i.test(v)&&(!re||re.test(v))};
+function filtered(){
+ let list=CARS.filter(c=>{
+  if(F.q){const q=F.q.toLowerCase();const hay=(BR[c.brand].n+" "+c.brand+" "+c.model+" "+c.body+" "+c.fuels.map(f=>FUEL[f]).join(" ")+" "+c.seats+" seater "+c.id).toLowerCase();
+   if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
+  if(F.budget<55&&c.min>F.budget)return false;
+  if(F.body.size&&!F.body.has(c.body))return false;
+  if(F.fuel.size&&!c.fuels.some(f=>F.fuel.has(f)))return false;
+  if(F.trans.size&&!c.trans.some(t=>F.trans.has(t)))return false;
+  if(F.brand&&c.brand!==F.brand)return false;
+  if(F.seven&&c.seats<7)return false;
+  if(F.five&&c.ncap<5)return false;
+  if(F.sunroof&&!featHas(c,"sunroof"))return false;
+  if(F.adas&&!featHas(c,"adas"))return false;
+  if(F.six&&!featHas(c,"airbags",/^6\b.*standard|standard.*\b6\b|^[6-9] standard/i))return false;
+  return true;
+ });
+ const s={pop:(a,b)=>a.pop-b.pop,plh:(a,b)=>a.min-b.min,phl:(a,b)=>b.min-a.min,mil:(a,b)=>(b.ev?b.mil/20:b.mil)-(a.ev?a.mil/20:a.mil),safe:(a,b)=>b.ncap-a.ncap||a.min-b.min,pow:(a,b)=>b.bhp-a.bhp};
+ return list.sort(s[F.sort]);
+}
+function finderList(){
+ const [lo,hi]=F.finder.budget.split("-").map(Number);
+ let list=CARS.filter(c=>c.min<=hi&&c.max>=lo);
+ if(F.finder.seats==="7")list=list.filter(c=>c.seats>=7);else if(F.finder.seats==="5")list=list.filter(c=>c.seats>=5);
+ if(F.finder.fuel!=="any")list=list.filter(c=>c.fuels.includes(F.finder.fuel));
+ const k={safety:c=>c.ncap*10-c.min/10,mileage:c=>c.ev?c.mil/18:c.mil,power:c=>c.bhp,boot:c=>c.boot,price:c=>-c.min}[F.finder.pri];
+ return list.sort((a,b)=>k(b)-k(a)).slice(0,8);
+}
+function renderGrid(){
+ const list=F.finder?finderList():filtered();
+ $("#listTitle").textContent=F.finder?"Your best matches":F.q?`Results for “${F.q}”`:"New cars in India";
+ $("#count").textContent=list.length+" car"+(list.length===1?"":"s")+(F.finder?" ranked for you":" · Delhi ex-showroom prices, Nov 2026");
+ $("#grid").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="empty">No cars match these filters. Try a higher budget or clear a filter.</div>`;
+ $("#fClear").hidden=!F.finder;
+}
+function renderShortlist(){$("#slGrid").innerHTML=sl.length?sl.map(id=>cardHTML(byId(id))).join(""):`<div class="empty">Nothing saved yet. Tap “♡ Save” on any car to keep it here.</div>`}
+
+// ---------- car page ----------
+let curCar=null;
+const CP={colour:0,mode:"photos",photo:0,frame:2,varIdx:0,fuelF:""};
+function stateOptions(sel){return Object.keys(STATES).map(s=>`<option${s===sel?" selected":""}>${s}</option>`).join("")}
+function renderCar(id){
+ const c=byId(id),d=det(id);curCar=c;
+ const vs=variantsOf(c),base=vs[0],o=onRoad(base.price*1e5,userState,taxFuel(base.fuel));
+ const sf=d&&d.safety||{};
+ const off1=off(c.brand);
+ const sections=[["media","Colours & 360°"],["variants","Variants & prices"],["states","State-wise price"],["specs","Specifications"],["features","Features"],["safety","Safety"],["owning","Ownership cost"],["verdict","Pros & cons"],["dealers","Dealers"],["rivals","Rivals"]];
+ $("#carPage").innerHTML=`
+ <div class="crumbs"><a href="#explore">New cars</a> › ${esc(BR[c.brand].n)} › ${esc(c.model)}</div>
+ <div class="carhead">
+  <div class="stagebox" id="media">
+   <div class="modes" role="group" aria-label="View">
+    <button class="chip" type="button" data-cp="mode" data-v="photos" aria-pressed="${CP.mode==="photos"}">Photos</button>
+    <button class="chip" type="button" data-cp="mode" data-v="spin" aria-pressed="${CP.mode==="spin"}">360° view</button>
+   </div>
+   <div id="mediaBody"></div>
+  </div>
+  <div class="facts">
+   <div><div class="mk">${esc(BR[c.brand].n)} · ${esc(c.body)}${d&&d.status&&d.status!=="on sale"?" · "+esc(d.status):""}</div><h1>${esc(c.model)}</h1>${d&&d.launch_note?`<div class="note">${esc(d.launch_note)}</div>`:""}</div>
+   <div><div class="label">Ex-showroom (Delhi)</div><div class="big">${priceRange(c)}</div></div>
+   <div class="row3">
+    <div class="kv"><div><span>On-road from</span><b class="num" id="chOnroad">${inrShort(o.total)}</b></div></div>
+    <div class="kv"><div><span>EMI from</span><b class="num" id="chEmi">${inr(emi(o.total*0.8,9,5))}/mo</b></div></div>
+    <div class="kv"><div><span>Safety</span><b>${c.ncap?c.ncap+"★ "+esc(sf.agency||"NCAP"):"Not rated"}</b></div></div>
+   </div>
+   <label style="max-width:260px"><div class="label">Your state</div><select id="cpState">${stateOptions(userState)}</select></label>
+   <div class="kv">
+    <div><span>${c.ev?"Range":"Mileage"}</span><b>${esc(milTxt(c))}</b></div>
+    <div><span>Fuel</span><b>${c.fuels.map(f=>FUEL[f]).join(", ")}</b></div>
+    <div><span>Gearbox</span><b>${c.trans.join(", ")}</b></div>
+    <div><span>Seats</span><b>${c.seats}</b></div>
+   </div>
+   <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <button class="btn ${cmp.includes(c.id)?"on":""}" data-act="cmp" data-id="${c.id}" type="button">${cmp.includes(c.id)?"✓ In compare":"+ Add to compare"}</button>
+    <button class="btn ${sl.includes(c.id)?"on":""}" data-act="sl" data-id="${c.id}" type="button">${sl.includes(c.id)?"♥ Saved":"♡ Save"}</button>
+    <button class="btn" type="button" data-jump="dealers">Find a dealer</button>
+   </div>
+  </div>
+ </div>
+ <div class="subnav" role="navigation" aria-label="On this page">${sections.map(([k,t])=>`<button type="button" data-jump="${k}">${t}</button>`).join("")}</div>
+ ${d?"":`<div class="empty">Detailed data for this car could not be loaded. Showing the summary only.</div>`}
+
+ <div class="sect" id="variants"><h2>Variants and prices</h2>
+  <div class="toolbar"><div class="chips" id="vFuel"></div><span class="note">${vs.length} variants · on-road and EMI for ${esc(userState)}, 20% down, 9%, 5 years</span></div>
+  <div class="tablewrap"><table class="t" id="vTable"></table></div>
+ </div>
+
+ <div class="sect" id="states"><h2>State-wise on-road price</h2>
+  <div class="toolbar"><label style="min-width:260px;flex:1;max-width:460px"><div class="label">Variant</div><select id="stVar">${vs.map((v,i)=>`<option value="${i}"${i===CP.varIdx?" selected":""}>${esc(v.name)} · ${esc(v.engine||FUEL[v.fuel])} ${esc(v.trans||"")} · ₹${v.price.toFixed(2)} L</option>`).join("")}</select></label><span class="legend"><span style="--c:var(--good)">Cheapest</span><span style="--c:var(--bad)">Costliest</span></span></div>
+  <div class="tablewrap"><table class="t" id="stTable"></table></div>
+  <p class="note">Road-tax slabs are indicative. Insurance is an estimate for a comprehensive first-year policy. TCS of 1% applies above ₹10 lakh and can be claimed back in your income-tax return.</p>
+ </div>
+
+ <div class="sect" id="specs"><h2>Specifications</h2>
+  ${d&&d.engines?`<div class="tablewrap"><table class="t"><thead><tr><th>Engine / motor</th><th>Fuel</th><th class="r">${c.ev?"Battery":"Displacement"}</th><th class="r">Power</th><th class="r">Torque</th><th>Gearbox</th><th>Claimed ${c.ev?"range":"mileage"}</th></tr></thead><tbody>${d.engines.map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(FUEL[e.fuel]||e.fuel)}</td><td class="r m">${e.fuel==="EV"?esc(e.battery_kwh||"—")+" kWh":esc(e.cc||"—")+" cc"}</td><td class="r m">${esc(e.bhp||"—")} bhp</td><td class="r m">${esc(e.nm||"—")} Nm</td><td>${esc((e.trans||[]).join(", "))}</td><td>${esc(e.mileage||"—")}</td></tr>`).join("")}</tbody></table></div>`:""}
+  ${d&&d.dims?`<div class="kv">${[["Length","length","mm"],["Width","width","mm"],["Height","height","mm"],["Wheelbase","wheelbase","mm"],["Ground clearance","ground_clearance","mm"],["Boot space","boot_l","litres"],["Fuel tank","tank_l","litres"],["Kerb weight","kerb_kg","kg"],["Turning radius","turning_radius_m","m"]].filter(([,k])=>!(c.ev&&k==="tank_l")).map(([t,k,u])=>`<div><span>${t}</span><b class="num">${d.dims[k]!=null?esc(Number(d.dims[k]).toLocaleString("en-IN"))+" "+u:"—"}</b></div>`).join("")}</div>`:""}
+ </div>
+
+ <div class="sect" id="features"><h2>Features</h2>
+  ${d&&d.features?`<div class="kv">${FEAT.map(([k,t])=>`<div><span>${t}</span><b>${esc(d.features[k]||"—")}</b></div>`).join("")}</div>`:`<p class="note">Feature list not available.</p>`}
+ </div>
+
+ <div class="sect" id="safety"><h2>Safety rating</h2>
+  <div class="panel" style="display:grid;gap:.5rem">
+   <div class="stars" aria-label="${c.ncap||0} out of 5 stars">${stars(c.ncap)}</div>
+   <div>${c.ncap?`${esc(sf.agency||"NCAP")} ${esc(sf.year||"")} crash test`:"This car has not been crash-tested by Bharat NCAP or Global NCAP in its current form."}</div>
+   ${sf.adult||sf.child?`<div class="kv"><div><span>Adult occupant</span><b class="num">${esc(sf.adult||"—")}</b></div><div><span>Child occupant</span><b class="num">${esc(sf.child||"—")}</b></div></div>`:""}
+   ${sf.note?`<div class="note">${esc(sf.note)}</div>`:""}
+  </div>
+ </div>
+
+ <div class="sect" id="owning"><h2>Ownership cost</h2>
+  <div class="kv">
+   <div><span>Warranty</span><b>${esc(d&&d.warranty||"—")}</b></div>
+   <div><span>Service cost</span><b>${esc(d&&d.service||"—")}</b></div>
+   <div><span>${c.ev?"Charging":"Fuel"} cost per 1,000 km</span><b class="num">${inr(perKm(c,c.fuels[0],PR0)*1000)}</b></div>
+   <div><span>Resale after 3 years (est.)</span><b class="num">${inrShort(base.price*1e5*resaleFactor(c,3,36000,1,0))} – ${inrShort(vs[vs.length-1].price*1e5*resaleFactor(c,3,36000,1,0))}</b></div>
+   <div><span>Brand helpline</span><b class="num" style="user-select:all">${esc(off1.roadside||"—")}</b></div>
+  </div>
+ </div>
+
+ <div class="sect" id="verdict"><h2>Pros, cons and verdict</h2>
+  ${d?`<div class="pc"><div class="panel"><h3>What's good</h3><ul class="pro">${(d.pros||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div><div class="panel"><h3>What could be better</h3><ul class="con">${(d.cons||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div></div>
+  <div class="panel"><div class="label">Verdict</div><p style="margin:0;font-size:1.05rem">${esc(d.verdict||"")}</p></div>`:""}
+ </div>
+
+ <div class="sect" id="dealers"><h2>${esc(BR[c.brand].n)} dealers</h2>
+  <div class="panel official">${officialBtns(c.brand)}</div>
+  <div class="toolbar"><label style="max-width:260px;flex:1"><div class="label">City</div><input type="text" id="cpCity" placeholder="Type your city"></label><a class="btn" href="#dealers" data-act="addDealerFor" data-id="${c.brand}">+ Add a dealer</a></div>
+  <div id="cpDealers" style="display:grid;gap:.75rem"></div>
+ </div>
+
+ <div class="sect" id="rivals"><h2>Rivals to consider</h2><div class="grid">${(d&&d.rivals||[]).map(byId).filter(Boolean).map(cardHTML).join("")||`<p class="note">No rivals listed.</p>`}</div></div>
+
+ ${d?`<p class="note">Data checked November 2026 · accuracy: ${esc(d.confidence||"medium")}. Prices and features change often; confirm with an authorised dealer before booking.</p>`:""}
+ `;
+ renderMedia();renderVariants();renderStateTable();renderCarDealers();
+ $("#cpState").addEventListener("change",e=>{userState=e.target.value;store.set("cd_state",userState);const b=variantsOf(c)[0],oo=onRoad(b.price*1e5,userState,taxFuel(b.fuel));$("#chOnroad").textContent=inrShort(oo.total);$("#chEmi").textContent=inr(emi(oo.total*0.8,9,5))+"/mo";renderVariants();renderStateTable()});
+ $("#stVar").addEventListener("change",e=>{CP.varIdx=+e.target.value;renderStateTable()});
+ $("#cpCity").addEventListener("input",renderCarDealers);
+}
+function officialBtns(brandKey){
+ const o=off(brandKey),loc=safeUrl(o.dealer_locator),site=safeUrl(o.official_site);
+ return `${loc?`<a class="btn sign" href="${esc(loc)}" target="_blank" rel="noopener">${esc(BR[brandKey].n)} official dealer locator ↗</a>`:""}${site?`<a class="btn" href="${esc(site)}" target="_blank" rel="noopener">Official website ↗</a>`:""}${o.roadside?`<span class="note">Helpline: <b class="num" style="user-select:all">${esc(o.roadside)}</b></span>`:""}`;
+}
+function renderMedia(){
+ const c=curCar;if(!c||!$("#mediaBody"))return;
+ const d=det(c.id),cols=d&&d.colours&&d.colours.length?d.colours:[{name:"Brand colour",hex:BR[c.brand].c}];
+ if(CP.colour>=cols.length)CP.colour=0;
+ const col=cols[CP.colour];
+ const match=list=>{const m=list.filter(p=>p.colour&&p.colour===col.name);return m.length?m:list.filter(p=>!p.colour).length?list.filter(p=>!p.colour):list};
+ const gal=match(photosFor(c.id,"gallery")),spin=match(photosFor(c.id,"spin"));
+ let stage="",thumbs="",ctl="";
+ const delBtn=p=>S.canEdit?`<span class="del" role="button" tabindex="0" data-act="delPhoto" data-id="${esc(p._id)}" aria-label="Remove photo">✕</span>`:"";
+ if(CP.mode==="photos"){
+  if(gal.length){
+   if(CP.photo>=gal.length)CP.photo=0;
+   stage=`<div class="stage"><img src="${esc(blobUrl(gal[CP.photo]))}" alt="${esc(c.model)} photo ${CP.photo+1}"><div class="cap"><span>${CP.photo+1} / ${gal.length}${gal[CP.photo].colour?" · "+esc(gal[CP.photo].colour):""}</span></div></div>`;
+   thumbs=`<div class="thumbs">${gal.map((p,i)=>`<button type="button" data-cp="photo" data-v="${i}" aria-pressed="${i===CP.photo}"><img src="${esc(blobUrl(p))}" alt="" loading="lazy">${delBtn(p)}</button>`).join("")}</div>`;
+  }else{
+   stage=`<div class="stage">${frameSVG(c,col,2)}<div class="cap"><span>Illustration in ${esc(col.name)}</span><span>${S.assets?"Add real photos below":"Real photos appear here once added"}</span></div></div>`;
+   thumbs=`<div class="thumbs">${[0,1,3,4].map(i=>`<button type="button" data-cp="frameShow" data-v="${i}" aria-label="${FRAME_NAMES[i]}" style="width:96px"><div style="width:100%;height:100%;display:grid;place-items:center">${frameSVG(c,col,i)}</div></button>`).join("")}</div>`;
+  }
+ }else{
+  const n=spin.length||8;if(CP.frame>=n)CP.frame=0;
+  const img=spin.length?`<img src="${esc(blobUrl(spin[CP.frame]))}" alt="${esc(c.model)} 360 view frame ${CP.frame+1}" draggable="false">`:frameSVG(c,col,CP.frame);
+  stage=`<div class="stage spin" id="spinStage">${img}<div class="cap"><span>${spin.length?"360° photos":"360° illustration in "+esc(col.name)} · drag to rotate</span><span>${spin.length?CP.frame+1+" / "+n:FRAME_NAMES[CP.frame]}</span></div></div>`;
+  ctl=`<div style="padding:.6rem .75rem 0"><input type="range" id="spinRange" min="0" max="${n-1}" step="1" value="${CP.frame}" aria-label="Rotate view"></div>`;
+  if(spin.length&&S.canEdit)thumbs=`<div class="note" style="padding:.4rem .75rem">${spin.length} frames. <button class="btn sm danger" type="button" data-act="clearSpin">Remove these 360° frames</button></div>`;
+ }
+ const sw=`<div class="swatches" role="group" aria-label="Colours">${cols.map((x,i)=>`<button class="sw" type="button" data-cp="colour" data-v="${i}" aria-pressed="${i===CP.colour}" aria-label="${esc(x.name)}" title="${esc(x.name)}" style="background:${hexOk(x.hex)}">${x.roof?`<span style="background:${hexOk(x.roof)}"></span>`:""}</button>`).join("")}</div><div class="colourname">${esc(col.name)} <span class="note">· ${cols.length} colour${cols.length===1?"":"s"} available</span></div>`;
+ const upl=S.assets&&S.db?`<details class="upl"><summary><b>Add photos or 360° frames</b> <span class="note">(editors only)</span></summary>
+   <div class="row"><label><div class="label">Type</div><select id="uplKind"><option value="gallery">Photo gallery</option><option value="spin">360° frames (in filename order)</option></select></label>
+   <label><div class="label">Colour shown</div><select id="uplCol"><option value="">Any / not colour-specific</option>${cols.map(x=>`<option${x.name===col.name?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label></div>
+   <input type="file" id="uplFile" accept="image/*" multiple aria-label="Choose images">
+   <div class="note">Use only photos you own or have permission to use, such as official press-kit images. For 360°, upload 8–36 photos taken around the car, named in order (01.jpg, 02.jpg…).</div>
+   <div class="note" id="uplMsg"></div></details>`:"";
+ $("#mediaBody").innerHTML=stage+ctl+thumbs+sw+upl;
+ const st=$("#spinStage");
+ if(st){
+  let x0=null,f0=0;const n=spin.length||8,step=spin.length?Math.max(6,300/n):40;
+  st.addEventListener("pointerdown",e=>{x0=e.clientX;f0=CP.frame;st.setPointerCapture(e.pointerId)});
+  st.addEventListener("pointermove",e=>{if(x0==null)return;const f=((f0+Math.round((x0-e.clientX)/step))%n+n)%n;if(f!==CP.frame){CP.frame=f;updateSpin(spin,col)}});
+  const up=()=>{x0=null};st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+  $("#spinRange").addEventListener("input",e=>{CP.frame=+e.target.value;updateSpin(spin,col)});
+ }
+ const fi=$("#uplFile");if(fi)fi.addEventListener("change",e=>{uploadPhotos(c,e.target.files,$("#uplKind").value,$("#uplCol").value);e.target.value=""});
+}
+function updateSpin(spin,col){
+ const st=$("#spinStage"),c=curCar;if(!st)return;
+ const n=spin.length||8;
+ if(spin.length){st.querySelector("img").src=blobUrl(spin[CP.frame])}else{st.querySelector("svg").outerHTML=frameSVG(c,col,CP.frame)}
+ st.querySelector(".cap span:last-child").textContent=spin.length?(CP.frame+1)+" / "+n:FRAME_NAMES[CP.frame];
+ const r=$("#spinRange");if(r)r.value=CP.frame;
+}
+function renderVariants(){
+ const c=curCar;if(!c||!$("#vTable"))return;
+ const vs=variantsOf(c),fuels=[...new Set(vs.map(v=>v.fuel))];
+ $("#vFuel").innerHTML=fuels.length>1?[["","All"]].concat(fuels.map(f=>[f,FUEL[f]||f])).map(([v,t])=>`<button class="chip" type="button" data-cp="fuelF" data-v="${v}" aria-pressed="${CP.fuelF===v}">${t}</button>`).join(""):"";
+ const rows=vs.map((v,i)=>({v,i})).filter(({v})=>!CP.fuelF||v.fuel===CP.fuelF);
+ $("#vTable").innerHTML=`<thead><tr><th>Variant</th><th>Engine</th><th>Gearbox</th><th class="r">Ex-showroom</th><th class="r">On-road (${esc(userState)})</th><th class="r">EMI</th><th></th></tr></thead><tbody>${rows.map(({v,i})=>{const o=onRoad(v.price*1e5,userState,taxFuel(v.fuel));return `<tr><td><b>${esc(v.name)}</b>${v.hl?`<small>${esc(v.hl)}</small>`:""}</td><td>${esc(v.engine||FUEL[v.fuel])}</td><td>${esc(v.trans||"")}</td><td class="r m">₹${v.price.toFixed(2)} L</td><td class="r m">${inrShort(o.total)}</td><td class="r m">${inr(emi(o.total*0.8,9,5))}</td><td><button class="btn sm" type="button" data-act="stFor" data-v="${i}">All states</button></td></tr>`}).join("")}</tbody>`;
+}
+function renderStateTable(){
+ const c=curCar;if(!c||!$("#stTable"))return;
+ const vs=variantsOf(c),v=vs[CP.varIdx]||vs[0],ex=v.price*1e5,f=taxFuel(v.fuel);
+ const rows=Object.keys(STATES).map(s=>({s,o:onRoad(ex,s,f)})).sort((a,b)=>a.o.total-b.o.total);
+ const lo=rows[0].o.total,hi=rows[rows.length-1].o.total;
+ $("#stTable").innerHTML=`<thead><tr><th>State</th><th class="r">Ex-showroom</th><th class="r">Road tax</th><th class="r">Insurance</th><th class="r">Registration + FASTag</th><th class="r">TCS</th><th class="r">On-road total</th></tr></thead><tbody>${rows.map(({s,o})=>`<tr class="${o.total===lo?"hi":o.total===hi?"lo":""}"><td>${s===userState?"<b>"+s+" (you)</b>":s}</td><td class="r m">${inr(o.ex)}</td><td class="r m">${inr(o.tax)} <small>${(o.tax/ex*100).toFixed(1)}%</small></td><td class="r m">${inr(o.ins)}</td><td class="r m">${inr(o.reg+o.fast)}</td><td class="r m">${inr(o.tcs)}</td><td class="r m"><b>${inr(o.total)}</b></td></tr>`).join("")}</tbody>`;
+}
+
+// ---------- dealers UI ----------
+function dealerCard(x){
+ const brandName=BR[x.brand]?BR[x.brand].n:x.brand;
+ return `<div class="panel dealer"><div class="toolbar"><div><div class="mk">${esc(brandName)} · ${esc(x.type||"Showroom")}</div><h3>${esc(x.name)}</h3></div>${S.canEdit?`<button class="btn sm danger" type="button" data-act="delDealer" data-id="${esc(x._id)}">Remove</button>`:""}</div>
+  <div>${esc(x.address||"")}${x.address?", ":""}${esc(x.city||"")}${x.state?", "+esc(x.state):""}${x.pincode?" – "+esc(x.pincode):""}</div>
+  <div class="toolbar" style="justify-content:flex-start"><span class="ph">${esc(x.phone||"")}</span>${x.phone?`<button class="btn sm" type="button" data-act="copy" data-v="${esc(x.phone)}">Copy number</button>`:""}${x.timings?`<span class="note">${esc(x.timings)}</span>`:""}</div></div>`;
+}
+function dealerStatus(){
+ if(S.dealersErr==="signin")return `<div class="empty">Sign in to claude.ai to see and add dealers. The official dealer locators above work for everyone.</div>`;
+ if(S.dealersErr==="offline")return `<div class="empty">Use the official dealer locators above to find your nearest showroom.</div>`;
+ if(S.dealersErr==="timeout"||S.dealersErr==="error")return `<div class="empty">The dealer list didn't load. Reload the page to try again, or use the official dealer locators.</div>`;
+ if(!S.dealersReady)return `<div class="empty">Loading dealers…</div>`;
+ return "";
+}
+function renderDealersAll(){
+ const st=dealerStatus(),b=$("#dBrand").value,s=$("#dState").value,city=$("#dCity").value.trim().toLowerCase();
+ const list=S.dealers.filter(x=>(!b||x.brand===b)&&(!s||x.state===s)&&(!city||String(x.city||"").toLowerCase().includes(city))).sort((a,b2)=>String(a.city).localeCompare(String(b2.city))||String(a.name).localeCompare(String(b2.name)));
+ $("#dList").innerHTML=st||(list.length?list.map(dealerCard).join(""):`<div class="empty">${S.dealers.length?"No dealers match these filters.":"No dealers added yet. Use the form to add the first showroom or service centre."}</div>`);
+ $("#dForm").hidden=S.dealersErr==="offline";
+ const canAdd=S.db&&S.canWrite!==false;
+ $("#nfSubmit").disabled=!canAdd;
+ $("#nfMsg").textContent=!S.db?"Sign in on claude.ai to add dealers.":S.canWrite===false?"You have view-only access. Ask the site owner for edit access to add dealers.":"";
+ renderCarDealers();
+}
+function renderCarDealers(){
+ const el=$("#cpDealers");if(!el||!curCar)return;
+ const st=dealerStatus();if(st){el.innerHTML=st;return}
+ const city=($("#cpCity")&&$("#cpCity").value||"").trim().toLowerCase();
+ const list=S.dealers.filter(x=>x.brand===curCar.brand&&(!city||String(x.city||"").toLowerCase().includes(city)));
+ el.innerHTML=list.length?list.map(dealerCard).join(""):`<div class="empty">No ${esc(BR[curCar.brand].n)} dealers ${city?"in this city ":""}added yet. Use the official locator above, or add one.</div>`;
+}
+async function addDealer(e){
+ e.preventDefault();
+ const v=id=>$("#"+id).value.trim(),msg=$("#nfMsg");
+ const rec={brand:v("nfBrand"),type:v("nfType"),name:v("nfName"),address:v("nfAddr"),city:v("nfCity"),state:v("nfState"),phone:v("nfPhone"),pincode:v("nfPin"),timings:v("nfTime"),addedAt:Date.now()};
+ if(!rec.name||!rec.city){msg.textContent="Enter the dealer name and city.";return}
+ if((rec.phone.match(/\d/g)||[]).length<8){msg.textContent="Enter a phone number with at least 8 digits.";return}
+ if(rec.pincode&&!/^\d{6}$/.test(rec.pincode)){msg.textContent="PIN code should be 6 digits.";return}
+ if(!S.db){msg.textContent="Sign in on claude.ai to add dealers.";return}
+ $("#nfSubmit").disabled=true;msg.textContent="Saving…";
+ try{if(S.user&&S.user.id){try{rec.by=await S.user.id()}catch(_){}}await S.db.doc("dealers/"+rid()).set(rec);msg.textContent="Dealer added.";toast("Dealer added");["nfName","nfAddr","nfPhone","nfPin","nfTime"].forEach(id=>$("#"+id).value="")}
+ catch(err){msg.textContent=err&&/grant|permission|denied|writer/i.test(String(err.code||err.message))?"You don't have permission to add dealers. Ask the site owner for edit access.":"Couldn't save the dealer. Check your connection and try again."}
+ $("#nfSubmit").disabled=false;
+}
+
+// ---------- compare ----------
+function renderCompare(){
+ const st=$("#cmpState").value||userState;
+ $("#cmpPick").innerHTML=cmp.map(id=>`<button class="chip" aria-pressed="true" data-act="cmp" data-id="${id}" type="button">${esc(byId(id).model)} ✕</button>`).join("")+(cmp.length<3?`<select id="cmpAdd" aria-label="Add a car" style="width:auto"><option value="">+ Add a car</option>${CARS.filter(c=>!cmp.includes(c.id)).map(c=>`<option value="${c.id}">${esc(name(c))}</option>`).join("")}</select>`:"");
+ const cs=cmp.map(byId);
+ if(!cs.length){$("#cmpTable").innerHTML=`<tbody><tr><td class="empty">Add cars with “+ Compare” or the picker above.</td></tr></tbody>`;return}
+ const ors=cs.map(c=>{const v=variantsOf(c)[0];return onRoad(v.price*1e5,st,taxFuel(v.fuel)).total});
+ const D=c=>det(c.id)||{},fe=(c,k)=>(D(c).features||{})[k]||"—",dm=(c,k)=>(D(c).dims||{})[k];
+ const rows=[
+  ["Ex-showroom",c=>priceRange(c),c=>-c.min],
+  [`On-road from (${st})`,(c,i)=>inrShort(ors[i]),(c,i)=>-ors[i]],
+  ["EMI from (20% down, 9%, 5 yr)",(c,i)=>inr(emi(ors[i]*0.8,9,5))+"/mo",(c,i)=>-ors[i]],
+  ["Variants",c=>variantsOf(c).length,null],
+  ["Colours",c=>(D(c).colours||[]).length||"—",c=>(D(c).colours||[]).length],
+  ["Fuel / charging per 1,000 km",c=>inr(perKm(c,c.fuels[0],PR0)*1000),c=>-perKm(c,c.fuels[0],PR0)],
+  ["Mileage / range",c=>milTxt(c),null],
+  ["Power",c=>c.bhp+" bhp",c=>c.bhp],
+  ["Seats",c=>c.seats,c=>c.seats],
+  ["Boot space",c=>c.boot?c.boot+" L":"—",c=>c.boot],
+  ["Length",c=>dm(c,"length")?dm(c,"length")+" mm":"—",c=>dm(c,"length")||0],
+  ["Wheelbase",c=>dm(c,"wheelbase")?dm(c,"wheelbase")+" mm":"—",c=>dm(c,"wheelbase")||0],
+  ["Ground clearance",c=>dm(c,"ground_clearance")?dm(c,"ground_clearance")+" mm":"—",c=>dm(c,"ground_clearance")||0],
+  ["Safety rating",c=>stars(c.ncap),c=>c.ncap],
+  ["Airbags",c=>fe(c,"airbags"),null],
+  ["ADAS",c=>fe(c,"adas"),null],
+  ["Sunroof",c=>fe(c,"sunroof"),null],
+  ["Touchscreen",c=>fe(c,"touchscreen"),null],
+  ["Parking camera",c=>fe(c,"camera"),null],
+  ["Warranty",c=>D(c).warranty||"—",null],
+  ["Fuel options",c=>c.fuels.map(f=>FUEL[f]).join(", "),c=>c.fuels.length],
+  ["Gearboxes",c=>c.trans.join(", "),c=>c.trans.length]
+ ];
+ let h=`<thead><tr><th scope="row">Car</th>${cs.map(c=>`<td><div>${carSVG(c)}</div><div class="mk">${esc(BR[c.brand].n)}</div><h3>${esc(c.model)}</h3><a class="btn sm" href="#car-${c.id}" style="margin-top:.35rem">Full details</a></td>`).join("")}</tr></thead><tbody>`;
+ rows.forEach(([lab,fmt,score])=>{
+  let best=-1;
+  if(score&&cs.length>1){const sc=cs.map((c,i)=>score(c,i));const m=Math.max(...sc);if(sc.filter(x=>x===m).length<cs.length)best=sc.indexOf(m)}
+  h+=`<tr><th scope="row">${lab}</th>${cs.map((c,i)=>`<td class="${i===best?"best":""}">${esc(fmt(c,i))}</td>`).join("")}</tr>`;
+ });
+ $("#cmpTable").innerHTML=h+"</tbody>";
+}
+
+// ---------- on-road ----------
+const carOptions=sel=>CARS.slice().sort((a,b)=>name(a).localeCompare(name(b))).map(c=>`<option value="${c.id}"${c.id===sel?" selected":""}>${esc(name(c))}</option>`).join("");
+function setupOnroadCar(id){
+ const c=byId(id);$("#orCar").value=id;
+ $("#orVar").innerHTML=variantsOf(c).map((v,i)=>`<option value="${i}">${esc(v.name)} · ${esc(v.engine||FUEL[v.fuel])} ${esc(v.trans||"")} · ₹${v.price.toFixed(2)} L</option>`).join("");
+ renderOnroad();
+}
+let lastOnRoad=0;
+function renderOnroad(){
+ const c=byId($("#orCar").value),v=variantsOf(c)[+$("#orVar").value||0],st=$("#orState").value,ex=v.price*1e5;
+ const o=onRoad(ex,st,taxFuel(v.fuel));lastOnRoad=Math.round(o.total);
+ $("#orTotal").textContent=inr(o.total);
+ $("#orBreak").innerHTML=[["Ex-showroom price",o.ex],[`Road tax (${st}, ${(o.tax/ex*100).toFixed(1)}%)`,o.tax],["Insurance, comprehensive first year (est.)",o.ins],["Registration, number plate (HSRP), smart card",o.reg],["FASTag",o.fast],["TCS 1% (above ₹10 lakh, claimable in ITR)",o.tcs]]
+  .map(([k,val])=>`<tr><td>${k}</td><td>${inr(val)}</td></tr>`).join("")+`<tr class="total"><td>On-road total</td><td>${inr(o.total)}</td></tr>`;
+ $("#orToCar").href="#car-"+c.id;
+}
+
+// ---------- EMI ----------
+function renderEmi(){
+ const P=Math.max(0,parseFloat($("#emiPrice").value)||0),d=+$("#emiDown").value,r=+$("#emiRate").value,t=+$("#emiTen").value;
+ const loan=P*(1-d/100),m=loan>0?emi(loan,r,t):0,total=m*t*12,int=total-loan;
+ $("#emiDownVal").textContent=d+"% · "+inr(P*d/100);$("#emiRateVal").textContent=r.toFixed(2)+"% p.a.";$("#emiTenVal").textContent=t+" year"+(t>1?"s":"")+" · "+t*12+" months";
+ $("#emiOut").textContent=inr(m);
+ const tot=loan+int||1;
+ $("#emiStack").innerHTML=`<i style="width:${loan/tot*100}%;background:var(--sign)"></i><i style="width:${int/tot*100}%;background:var(--marigold)"></i>`;
+ $("#emiBreak").innerHTML=[["Down payment",P*d/100],["Loan amount",loan],["Total interest",int],["Total paid to bank",total]].map(([k,v])=>`<tr><td>${k}</td><td>${inr(v)}</td></tr>`).join("")+`<tr class="total"><td>Total cost of car</td><td>${inr(P*d/100+total)}</td></tr>`;
+}
+
+// ---------- running ----------
+function fuelOpts(sel,id){const c=byId(id);sel.innerHTML=c.fuels.map(f=>`<option value="${f}">${FUEL[f]}</option>`).join("")}
+function renderRunning(){
+ const pr={P:+$("#pP").value,D:+$("#pD").value,C:+$("#pC").value,E:+$("#pE").value},km=+$("#rcKm").value;
+ $("#rcKmVal").textContent=km.toLocaleString("en-IN")+" km";
+ const A=byId($("#rcA").value),B=byId($("#rcB").value),fa=$("#rcAF").value,fb=$("#rcBF").value;
+ const a=perKm(A,fa,pr),b=perKm(B,fb,pr),ma=a*km,mb=b*km,mx=Math.max(ma,mb)||1;
+ const bar=(c,f,m,pk)=>`<div style="display:grid;gap:.3rem"><div class="toolbar"><b>${esc(c.model)} · ${FUEL[f]}</b><span class="num">${inr(m)}/mo</span></div><div class="stack"><i style="width:${m/mx*100}%;background:${f==="EV"?"var(--good)":"var(--marigold)"}"></i></div><div class="note">₹${pk.toFixed(2)} per km · ${inr(m*12)} a year</div></div>`;
+ const diff=Math.abs(ma-mb),cheaper=ma<mb?A.model+" ("+FUEL[fa]+")":B.model+" ("+FUEL[fb]+")";
+ const priceGap=Math.abs(A.min-B.min)*1e5,months=diff>0?priceGap/diff:0;
+ $("#rcOut").innerHTML=`<div style="display:grid;gap:1rem">${bar(A,fa,ma,a)}${bar(B,fb,mb,b)}
+  <div><div class="label">Difference</div><div class="big">${inr(diff*12)}<span class="note" style="font-size:1rem"> / year</span></div><p class="note">${diff<1?"Both cost about the same to run.":esc(cheaper)+" is cheaper to run."}${diff>=1&&priceGap>0?` The base-price gap of ${inrShort(priceGap)} is recovered in about ${months<1200?(months/12).toFixed(1)+" years":"many years"} of savings at this distance.`:""}</p></div></div>`;
+}
+
+// ---------- used ----------
+function renderUsed(){
+ const c=byId($("#uCar").value),yr=+$("#uYear").value,km=+$("#uKm").value||0,own=+$("#uOwn").value,cond=+$("#uCond").value,v=+$("#uVar").value;
+ const age=Math.max(0,new Date().getFullYear()-yr+0.5),newP=(c.min+(c.max-c.min)*v)*1e5,val=newP*resaleFactor(c,age,km,own,cond);
+ $("#uOut").textContent=inrShort(val*0.93)+" – "+inrShort(val*1.07);
+ $("#uNote").textContent=`About ${Math.round(val/newP*100)}% of today's ${inrShort(newP)} ex-showroom price, ${age.toFixed(1)} years old, ${km.toLocaleString("en-IN")} km.`;
+}
+
+// ---------- routing ----------
+const VIEWS=["explore","compare","onroad","emi","running","used","dealers","shortlist"];
+let lastView="";
+function route(){
+ const h=location.hash.slice(1);
+ let v=VIEWS.includes(h)?h:"explore";
+ if(h.startsWith("car-")&&byId(h.slice(4))){v="car";if(!curCar||curCar.id!==h.slice(4)){CP.colour=0;CP.photo=0;CP.frame=2;CP.varIdx=0;CP.fuelF="";CP.mode="photos"}renderCar(h.slice(4));document.title=byId(h.slice(4)).model+" · Car Research"}
+ else{curCar=null;document.title="Car Research"}
+ $$("section.view").forEach(s=>s.hidden=s.dataset.view!==v);
+ $$("#nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+(v==="car"?"explore":v)?"page":"false"));
+ if(v==="compare")renderCompare();if(v==="shortlist")renderShortlist();if(v==="dealers")renderDealersAll();
+ if(h!==lastView)window.scrollTo({top:0});lastView=h;
+}
+function refresh(){renderGrid();renderShortlist();if(!$('[data-view="compare"]').hidden)renderCompare();if(curCar)renderCar(curCar.id)}
+
+// ---------- events ----------
+function chips(el,items,set,label){el.innerHTML=items.map(i=>`<button class="chip" type="button" data-v="${i}" aria-pressed="false">${label?label(i):i}</button>`).join("");
+ el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.setAttribute("aria-pressed",set.has(v));F.finder=null;renderGrid()})}
+function bindStatic(){
+ chips($("#bodyChips"),BODIES,F.body);chips($("#fuelChips"),Object.keys(FUEL),F.fuel,k=>FUEL[k]);chips($("#transChips"),TRANS,F.trans);
+ const brandOpts=Object.keys(BR).map(k=>`<option value="${k}">${BR[k].n}</option>`).join("");
+ $("#brandSel").innerHTML+=brandOpts;$("#dBrand").innerHTML+=brandOpts;$("#nfBrand").innerHTML=brandOpts;
+ $("#dState").innerHTML+=ALL_STATES.map(s=>`<option>${s}</option>`).join("");$("#nfState").innerHTML=ALL_STATES.map(s=>`<option${s===userState?" selected":""}>${s}</option>`).join("");
+ $("#officialAll").innerHTML=Object.keys(BR).map(k=>{const u=safeUrl(off(k).dealer_locator);return u?`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(BR[k].n)} ↗</a>`:""}).join("");
+ ["dBrand","dState","dCity"].forEach(id=>$("#"+id).addEventListener("input",renderDealersAll));
+ $("#dForm").addEventListener("submit",addDealer);
+ $("#budget").addEventListener("input",e=>{F.budget=+e.target.value;$("#budgetVal").textContent=F.budget>=55?"Any price":"Up to ₹"+F.budget+" lakh";F.finder=null;renderGrid()});
+ $("#brandSel").addEventListener("change",e=>{F.brand=e.target.value;F.finder=null;renderGrid()});
+ $("#sort").addEventListener("change",e=>{F.sort=e.target.value;renderGrid()});
+ [["seven","seven"],["fivestar","five"],["sunroof","sunroof"],["adas","adas"],["six","six"]].forEach(([id,k])=>$("#"+id).addEventListener("click",e=>{F[k]=!F[k];e.currentTarget.setAttribute("aria-pressed",F[k]);F.finder=null;renderGrid()}));
+ $("#reset").addEventListener("click",()=>{F.q="";$("#q").value="";F.budget=55;$("#budget").value=55;$("#budgetVal").textContent="Any price";F.body.clear();F.fuel.clear();F.trans.clear();F.brand="";$("#brandSel").value="";F.seven=F.five=F.sunroof=F.adas=F.six=false;F.finder=null;$$(".filters .chip").forEach(c=>c.setAttribute("aria-pressed","false"));renderGrid()});
+ let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim();F.finder=null;renderGrid()},150)});
+ $("#heroSearch").addEventListener("submit",e=>{e.preventDefault();F.q=$("#q").value.trim();F.finder=null;if(location.hash!=="#explore")location.hash="explore";renderGrid();$("#grid").scrollIntoView({behavior:"smooth",block:"start"})});
+ $("#fGo").addEventListener("click",()=>{F.finder={budget:$("#fBudget").value,seats:$("#fSeats").value,fuel:$("#fFuel").value,pri:$("#fPri").value};renderGrid();$("#listTitle").scrollIntoView({behavior:"smooth",block:"start"})});
+ $("#fClear").addEventListener("click",()=>{F.finder=null;renderGrid()});
+ document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");if(j){const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+  const cp=e.target.closest("[data-cp]");
+  if(cp&&!e.target.closest("[data-act]")){const k=cp.dataset.cp,v=cp.dataset.v;
+   if(k==="mode"){CP.mode=v;$$('[data-cp="mode"]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));renderMedia()}
+   else if(k==="colour"){CP.colour=+v;CP.photo=0;renderMedia()}
+   else if(k==="photo"){CP.photo=+v;renderMedia()}
+   else if(k==="frameShow"){CP.mode="spin";CP.frame=+v;$$('[data-cp="mode"]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==="spin"));renderMedia()}
+   else if(k==="fuelF"){CP.fuelF=v;renderVariants()}
+   return}
+  const t=e.target.closest("[data-act]");if(!t)return;const id=t.dataset.id;
+  switch(t.dataset.act){
+   case "cmp":toggleCmp(id);break;
+   case "sl":toggleSl(id);break;
+   case "stFor":CP.varIdx=+t.dataset.v;$("#stVar").value=CP.varIdx;renderStateTable();$("#states").scrollIntoView({behavior:"smooth",block:"start"});break;
+   case "delPhoto":e.preventDefault();e.stopPropagation();deletePhoto(id);break;
+   case "clearSpin":{const c=curCar;photosFor(c.id,"spin").forEach(p=>deletePhoto(p._id));break}
+   case "delDealer":if(t.dataset.confirm==="1"){S.db.doc("dealers/"+id).delete().then(()=>toast("Dealer removed")).catch(()=>toast("Could not remove the dealer"))}else{t.dataset.confirm="1";t.textContent="Tap again to remove";setTimeout(()=>{t.dataset.confirm="";t.textContent="Remove"},3000)}break;
+   case "copy":{const val=t.dataset.v;try{navigator.clipboard.writeText(val).then(()=>toast("Number copied"),()=>toast(val))}catch(_){toast(val)}break}
+   case "addDealerFor":$("#nfBrand").value=id;$("#dBrand").value=id;setTimeout(()=>{renderDealersAll();$("#nfName").focus()},50);break;
+  }
+ });
+ document.addEventListener("change",e=>{if(e.target.id==="cmpAdd"&&e.target.value)toggleCmp(e.target.value)});
+ $("#slCompare").addEventListener("click",()=>{if(!sl.length){toast("Save some cars first");return}cmp=sl.slice(0,3);store.set("cd_cmp",cmp);syncCounts();location.hash="compare"});
+ $("#cmpState").innerHTML=stateOptions(userState);$("#orState").innerHTML=stateOptions(userState);
+ $("#cmpState").addEventListener("change",renderCompare);
+ $("#orCar").addEventListener("change",e=>setupOnroadCar(e.target.value));
+ ["orVar","orState"].forEach(id=>$("#"+id).addEventListener("input",renderOnroad));
+ $("#orToEmi").addEventListener("click",()=>{$("#emiPrice").value=lastOnRoad;renderEmi()});
+ ["emiPrice","emiDown","emiRate","emiTen"].forEach(id=>$("#"+id).addEventListener("input",renderEmi));
+ $("#rcA").addEventListener("change",e=>{fuelOpts($("#rcAF"),e.target.value);renderRunning()});
+ $("#rcB").addEventListener("change",e=>{fuelOpts($("#rcBF"),e.target.value);renderRunning()});
+ ["rcAF","rcBF","rcKm","pP","pD","pC","pE"].forEach(id=>$("#"+id).addEventListener("input",renderRunning));
+ ["uCar","uYear","uKm","uOwn","uCond","uVar"].forEach(id=>$("#"+id).addEventListener("input",renderUsed));
+ window.addEventListener("hashchange",route);
+}
+function applyDetails(){
+ CARS.forEach(c=>{const d=DET[c.id];if(!d)return;
+  if(typeof d.price_min==="number")c.min=d.price_min;if(typeof d.price_max==="number")c.max=d.price_max;
+  c.ncap=d.safety&&d.safety.rating?d.safety.rating:0;
+  if(d.dims&&d.dims.boot_l)c.boot=d.dims.boot_l;
+  const m=/renamed to\s+(.+)/i.exec(d.status||"");if(m)c.model=m[1].replace(/^(Mahindra|Tata|Maruti Suzuki)\s+/i,"").trim();
+ });
+}
+function initTools(){
+ $("#orCar").innerHTML=carOptions("creta");setupOnroadCar("creta");
+ $("#emiPrice").value=lastOnRoad;renderEmi();
+ $("#rcA").innerHTML=carOptions("nexon");$("#rcB").innerHTML=carOptions("nexon-ev");fuelOpts($("#rcAF"),"nexon");fuelOpts($("#rcBF"),"nexon-ev");renderRunning();
+ $("#uCar").innerHTML=carOptions("swift");
+ const ny=new Date().getFullYear();$("#uYear").innerHTML=Array.from({length:15},(_,i)=>ny-i).map(y=>`<option${y===ny-3?" selected":""}>${y}</option>`).join("");renderUsed();
+}
+async function boot(){
+ bindStatic();syncCounts();
+ try{const r=await fetch("cars.json");if(r.ok){DET=await r.json();applyDetails()}}catch(e){DET={}}
+ initTools();renderGrid();route();renderDealersAll();
+ connectShared();
+}
+boot();
+})();
+</script>
+
+</body>
+</html>
