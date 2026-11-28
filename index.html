@@ -175,6 +175,10 @@ table.cmp thead svg{width:140px;max-width:100%;display:block}
 .official{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
 .upl{border:1px dashed var(--line);border-radius:8px;padding:.75rem;display:grid;gap:.6rem;margin:.6rem}
 .upl .row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.fbsvg{display:grid;place-items:center;width:100%;height:100%}
+.card .art .fbsvg svg{width:78%}
+.credit{padding:.45rem .75rem;border-bottom:1px solid var(--line)}
+.credit a{color:var(--muted)}
 .del{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:4px;font-size:.7rem;padding:0 .3rem;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;font-weight:600;z-index:20}
 footer{border-top:1px solid var(--line);padding-block:1.25rem;color:var(--muted);font-size:.85rem}
@@ -372,13 +376,18 @@ footer{border-top:1px solid var(--line);padding-block:1.25rem;color:var(--muted)
   </div>
 </section>
 
+<section class="view" data-view="credits" hidden>
+  <div><h2>Photo credits</h2><p class="lead">Car photos on this site come from Wikimedia Commons and are used under the Creative Commons licence shown for each one. Where no free photo of the current model exists, the site shows an illustration instead.</p></div>
+  <div class="tablewrap"><table class="t" id="creditsTable"></table></div>
+</section>
+
 <section class="view" data-view="shortlist" hidden>
   <div class="toolbar"><div><h2>Your shortlist</h2><p class="lead">Cars you saved. Saved on this browser only.</p></div><button class="btn" id="slCompare" type="button">Compare these</button></div>
   <div class="grid" id="slGrid"></div>
 </section>
 </main>
 
-<footer><div class="wrap">Car Research is an independent comparison tool. Prices are indicative Delhi ex-showroom figures checked in November 2026, and specs are manufacturer-claimed; confirm the final price and specifications with an authorised dealer. Car pictures are illustrations unless a photo has been added. Brand and model names belong to their respective manufacturers and are used only to identify the cars.</div></footer>
+<footer><div class="wrap">Car Research is an independent comparison tool. Prices are indicative Delhi ex-showroom figures checked in November 2026, and specs are manufacturer-claimed; confirm the final price and specifications with an authorised dealer. Car photos are from Wikimedia Commons under Creative Commons licences (<a href="#credits">photo credits</a>); other cars are shown as illustrations. Brand and model names belong to their respective manufacturers and are used only to identify the cars.</div></footer>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -462,6 +471,15 @@ const CARS=RAW.map((r,i)=>({id:r[2],brand:r[0],model:r[1],body:r[3],min:r[4],max
 const byId=id=>CARS.find(c=>c.id===id);
 let DET={};
 const det=id=>DET[id]||null;
+// Freely licensed photos from Wikimedia Commons: [path, w, h, licence, author, file, licenceUrl, note?]
+let WP={},WPBLOCKED=false;
+const WPNOTE={"innova-hycross":"Shown: Toyota Innova Zenix, the Indonesian-market name of the Innova Hycross"};
+const wpList=id=>WPBLOCKED?[]:(WP[id]||[]).map(x=>({src:/^https:\/\//.test(x[0])?x[0]:"https://upload.wikimedia.org/wikipedia/commons/thumb/"+x[0],lic:x[3]||"",by:x[4]||"",page:"https://commons.wikimedia.org/wiki/File:"+x[5],licUrl:String(x[6]||"").replace(/^http:/,"https:"),note:x[7]||WPNOTE[id]||"",wp:true}));
+const smallSrc=s=>s.includes("/1280px-")?s.replace("/1280px-","/500px-"):s;
+function creditHTML(g){
+ const lic=safeUrl(g.licUrl)?`<a href="${esc(g.licUrl)}" target="_blank" rel="noopener">${esc(g.lic)}</a>`:esc(g.lic);
+ return `${g.note?esc(g.note)+". ":""}Photo: ${esc(g.by||"Unknown author")}, ${lic}, via <a href="${esc(g.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+}
 const FUEL={P:"Petrol",D:"Diesel",CNG:"CNG",H:"Strong hybrid",EV:"Electric"};
 const BODIES=["Hatchback","Sedan","Micro SUV","Compact SUV","SUV","MPV","Crossover"];
 const TRANS=["MT","AMT","AT","CVT","DCT","e-CVT"];
@@ -594,7 +612,7 @@ function docsOf(snap){
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const blobUrl=p=>p&&p.assetId&&/^[A-Za-z0-9_-]+$/.test(p.assetId)?"/_blob/"+p.assetId:(safeUrl(p&&p.url)||"");
 async function connectShared(){
- const cl=window.claude;if(!cl||!cl.use){S.dealersErr="offline";renderDealersAll();const a=document.querySelector('[data-act="addDealerFor"]');return}
+ const cl=window.claude;if(!cl||!cl.use){S.dealersErr="offline";renderDealersAll();return}
  try{S.user=await cl.use("user")}catch(e){}
  try{S.db=await cl.use("db")}catch(e){S.db=null}
  if(!S.db){S.dealersErr="signin";renderDealersAll();return}
@@ -649,7 +667,10 @@ function toggleSl(id){
 // ---------- cards ----------
 function cardArt(c){
  const ph=photosFor(c.id,"gallery")[0];
- return ph&&blobUrl(ph)?`<img src="${esc(blobUrl(ph))}" alt="${esc(c.model)}" loading="lazy">`:carSVG(c);
+ if(ph&&blobUrl(ph))return `<img src="${esc(blobUrl(ph))}" alt="${esc(c.model)}" loading="lazy">`;
+ const w=wpList(c.id)[0];
+ if(w)return `<img src="${esc(smallSrc(w.src))}" alt="${esc(c.model)}" loading="lazy" data-fb="1"><span class="fbsvg" hidden>${carSVG(c)}</span>`;
+ return carSVG(c);
 }
 function cardHTML(c){
  const inC=cmp.includes(c.id),inS=sl.includes(c.id),d=det(c.id);
@@ -821,14 +842,16 @@ function renderMedia(){
  if(CP.colour>=cols.length)CP.colour=0;
  const col=cols[CP.colour];
  const match=list=>{const m=list.filter(p=>p.colour&&p.colour===col.name);return m.length?m:list.filter(p=>!p.colour).length?list.filter(p=>!p.colour):list};
- const gal=match(photosFor(c.id,"gallery")),spin=match(photosFor(c.id,"spin"));
+ const up=match(photosFor(c.id,"gallery")).map(p=>({src:blobUrl(p),colour:p.colour,_id:p._id,up:true}));
+ const gal=up.concat(wpList(c.id)),spin=match(photosFor(c.id,"spin"));
  let stage="",thumbs="",ctl="";
- const delBtn=p=>S.canEdit?`<span class="del" role="button" tabindex="0" data-act="delPhoto" data-id="${esc(p._id)}" aria-label="Remove photo">✕</span>`:"";
+ const delBtn=p=>S.canEdit&&p.up?`<span class="del" role="button" tabindex="0" data-act="delPhoto" data-id="${esc(p._id)}" aria-label="Remove photo">✕</span>`:"";
  if(CP.mode==="photos"){
   if(gal.length){
    if(CP.photo>=gal.length)CP.photo=0;
-   stage=`<div class="stage"><img src="${esc(blobUrl(gal[CP.photo]))}" alt="${esc(c.model)} photo ${CP.photo+1}"><div class="cap"><span>${CP.photo+1} / ${gal.length}${gal[CP.photo].colour?" · "+esc(gal[CP.photo].colour):""}</span></div></div>`;
-   thumbs=`<div class="thumbs">${gal.map((p,i)=>`<button type="button" data-cp="photo" data-v="${i}" aria-pressed="${i===CP.photo}"><img src="${esc(blobUrl(p))}" alt="" loading="lazy">${delBtn(p)}</button>`).join("")}</div>`;
+   const g=gal[CP.photo];
+   stage=`<div class="stage"><img src="${esc(g.src)}" alt="${esc(c.model)} photo ${CP.photo+1}"${g.wp?' data-fb="1"':""}><span class="fbsvg" hidden>${frameSVG(c,col,2)}</span><div class="cap"><span>${CP.photo+1} / ${gal.length}${g.colour?" · "+esc(g.colour):""}</span><span>Colour picker repaints the illustration in the 360° view</span></div></div>${g.wp?`<div class="credit note">${creditHTML(g)}</div>`:""}`;
+   thumbs=`<div class="thumbs">${gal.map((p,i)=>`<button type="button" data-cp="photo" data-v="${i}" aria-pressed="${i===CP.photo}" aria-label="Photo ${i+1}"><img src="${esc(p.wp?smallSrc(p.src):p.src)}" alt="" loading="lazy"${p.wp?' data-fb="1"':""}>${delBtn(p)}</button>`).join("")}<button type="button" data-cp="frameShow" data-v="2" aria-label="Illustration in ${esc(col.name)}" style="width:96px"><div style="width:100%;height:100%;display:grid;place-items:center">${frameSVG(c,col,2)}</div></button></div>`;
   }else{
    stage=`<div class="stage">${frameSVG(c,col,2)}<div class="cap"><span>Illustration in ${esc(col.name)}</span><span>${S.assets?"Add real photos below":"Real photos appear here once added"}</span></div></div>`;
    thumbs=`<div class="thumbs">${[0,1,3,4].map(i=>`<button type="button" data-cp="frameShow" data-v="${i}" aria-label="${FRAME_NAMES[i]}" style="width:96px"><div style="width:100%;height:100%;display:grid;place-items:center">${frameSVG(c,col,i)}</div></button>`).join("")}</div>`;
@@ -1017,7 +1040,11 @@ function renderUsed(){
 }
 
 // ---------- routing ----------
-const VIEWS=["explore","compare","onroad","emi","running","used","dealers","shortlist"];
+const VIEWS=["explore","compare","onroad","emi","running","used","dealers","shortlist","credits"];
+function renderCredits(){
+ const rows=CARS.slice().sort((a,b)=>name(a).localeCompare(name(b))).flatMap(c=>wpList(c.id).map((g,i)=>`<tr><td><a href="#car-${c.id}">${esc(name(c))}</a></td><td><a href="${esc(g.page)}" target="_blank" rel="noopener">Photo ${i+1}</a>${g.note?`<small>${esc(g.note)}</small>`:""}</td><td>${esc(g.by||"Unknown author")}</td><td>${safeUrl(g.licUrl)?`<a href="${esc(g.licUrl)}" target="_blank" rel="noopener">${esc(g.lic)}</a>`:esc(g.lic)}</td></tr>`));
+ $("#creditsTable").innerHTML=rows.length?`<thead><tr><th>Car</th><th>Photo</th><th>Author</th><th>Licence</th></tr></thead><tbody>${rows.join("")}</tbody>`:`<tbody><tr><td class="empty">Photos aren't available in this view.</td></tr></tbody>`;
+}
 let lastView="";
 function route(){
  const h=location.hash.slice(1);
@@ -1026,7 +1053,7 @@ function route(){
  else{curCar=null;document.title="Car Research"}
  $$("section.view").forEach(s=>s.hidden=s.dataset.view!==v);
  $$("#nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+(v==="car"?"explore":v)?"page":"false"));
- if(v==="compare")renderCompare();if(v==="shortlist")renderShortlist();if(v==="dealers")renderDealersAll();
+ if(v==="compare")renderCompare();if(v==="shortlist")renderShortlist();if(v==="dealers")renderDealersAll();if(v==="credits")renderCredits();
  if(h!==lastView)window.scrollTo({top:0});lastView=h;
 }
 function refresh(){renderGrid();renderShortlist();if(!$('[data-view="compare"]').hidden)renderCompare();if(curCar)renderCar(curCar.id)}
@@ -1105,6 +1132,10 @@ function initTools(){
 async function boot(){
  bindStatic();syncCounts();
  try{const r=await fetch("cars.json");if(r.ok){DET=await r.json();applyDetails()}}catch(e){DET={}}
+ try{const r2=await fetch("photos.json");if(r2.ok)WP=await r2.json()}catch(e){WP={}}
+ let fbT=null;
+ document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!t.dataset.fb)return;t.hidden=true;const s=t.nextElementSibling;if(s&&s.classList.contains("fbsvg"))s.hidden=false;
+  if(!WPBLOCKED&&/wikimedia\.org/.test(t.src)){clearTimeout(fbT);fbT=setTimeout(()=>{const imgs=$$('img[data-fb]');if(imgs.length&&imgs.every(i=>i.hidden||(i.complete&&!i.naturalWidth))){WPBLOCKED=true;refresh();renderCredits()}},1500)}},true);
  initTools();renderGrid();route();renderDealersAll();
  connectShared();
 }
